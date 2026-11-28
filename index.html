@@ -112,6 +112,22 @@
 @media(max-width:780px){.home-motion .hero-figure.ambient-field{inset:64px 0 0;height:calc(100vh - 64px);height:calc(100svh - 64px)}.home-motion .ambient-motion-toggle{right:16px;bottom:13px}}
 @media(prefers-reduced-motion:reduce){.home-motion .hero-figure.ambient-field{transition:none}}
 
+
+/* Title and animated wave share the first viewport. */
+.home-motion .opening.compact-hero{height:auto;min-height:calc(100vh - 74px);min-height:calc(100svh - 74px);padding:55px 0 128px;display:flex;align-items:center;justify-content:center;text-align:center;background:transparent;overflow:visible;position:relative}
+.home-motion .opening.compact-hero>.container{position:relative;z-index:1}
+.home-motion .opening .compact-hero-grid{padding:0;max-width:900px;margin:0 auto;min-height:0;display:block}
+.home-motion .landing-copy{position:relative;isolation:isolate;padding:30px 12px;animation:landing-in .8s cubic-bezier(.2,.7,.25,1) both}
+.home-motion .landing-copy:before{content:"";position:absolute;z-index:-1;inset:-40px -30px;pointer-events:none;background:radial-gradient(ellipse at center,rgba(11,15,24,.88) 0%,rgba(11,15,24,.66) 36%,rgba(11,15,24,0) 76%)}
+.home-motion .opening .hero-kicker{margin:0 0 20px;color:#a8bbd5}
+.home-motion .opening .compact-hero-grid h1{font-size:clamp(52px,6.6vw,98px);margin:0 0 21px;line-height:1.05;text-shadow:0 2px 24px #0b0f18,0 2px 6px #0b0f18}
+.home-motion .opening .hero-description{color:#bdcadb;text-shadow:0 1px 7px #0b0f18}
+.home-motion .opening .hero-actions{margin-top:26px}
+.home-motion .opening .btn-outline,.home-motion .opening .btn-quiet{background:rgba(11,15,24,.6)}
+@keyframes landing-in{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:780px){.home-motion .opening.compact-hero{min-height:calc(100vh - 64px);min-height:calc(100svh - 64px);padding:36px 0 105px}.home-motion .opening .compact-hero-grid h1{font-size:clamp(43px,10vw,68px)}.home-motion .landing-copy{padding:20px 0}.home-motion .landing-copy:before{inset:-20px -10px}.home-motion .opening .hero-kicker{font-size:10px}.home-motion .opening .hero-description{font-size:15px}}
+@media(max-height:550px) and (orientation:landscape){.home-motion .opening.compact-hero{padding:22px 0 85px}.home-motion .landing-copy{padding:10px 0}.home-motion .opening .wave-scroll{bottom:16px;width:44px;height:44px}.home-motion .opening .compact-hero-grid h1{font-size:clamp(40px,6vw,65px)}}
+
 </style>
 </head>
 <body class="home-motion">
@@ -120,8 +136,7 @@
 <button class="motion-toggle ambient-motion-toggle" type="button" aria-pressed="false" hidden>Pause motion</button>
 <header class="site-header"><div class="container header-inner"><a class="brand" href="index.html" aria-label="Hugo Wei homepage">HUGO WEI</a><nav class="nav" aria-label="Main navigation"><a href="research/index.html">Research</a><a href="tools/index.html">Lab</a><a href="about/index.html">About</a></nav></div></header>
 <main id="main">
-<section class="opening" aria-label="Welcome"><a class="wave-scroll" href="#intro" aria-label="Scroll to research portfolio"><svg viewBox="0 0 32 32" fill="none" stroke="#f0f3f6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3v25M5 17l11 11 11-11"/></svg></a></section>
-<section class="compact-hero" id="intro"><div class="container"><div class="compact-hero-grid"><div data-reveal="up"><p class="hero-kicker">MATHEMATICS · MARKETS · PHYSICS</p><h1>Research <em>portfolio.</em></h1><p class="hero-description">Research and computational experiments across quantitative finance, open quantum systems and applied mathematics.</p><div class="hero-actions"><a class="btn btn-primary" href="research/index.html">Explore research <span aria-hidden="true">↗</span></a><a class="btn btn-outline" href="tools/index.html">Explore tools <span aria-hidden="true">↗</span></a><a class="btn btn-quiet" href="about/index.html">About me <span aria-hidden="true">↗</span></a></div></div></div></div></section>
+<section class="opening compact-hero" id="intro" aria-label="Research portfolio"><div class="container"><div class="compact-hero-grid"><div class="landing-copy"><p class="hero-kicker">MATHEMATICS · MARKETS · PHYSICS</p><h1>Research <em>portfolio.</em></h1><p class="hero-description">Research and computational experiments across quantitative finance, open quantum systems and applied mathematics.</p><div class="hero-actions"><a class="btn btn-primary" href="research/index.html">Explore research <span aria-hidden="true">↗</span></a><a class="btn btn-outline" href="tools/index.html">Explore tools <span aria-hidden="true">↗</span></a><a class="btn btn-quiet" href="about/index.html">About me <span aria-hidden="true">↗</span></a></div></div></div></div><a class="wave-scroll" href="#featured-work" aria-label="Scroll to featured research"><svg viewBox="0 0 32 32" fill="none" stroke="#f0f3f6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3v25M5 17l11 11 11-11"/></svg></a></section>
 <section id="featured-work" aria-label="Featured work"><div class="container work-intro" data-reveal="up"><div><span class="tiny-label">01 / FEATURED WORK</span><h2>Ideas into <em>experiments.</em></h2></div><p>Selected research, implementations and tools. From quantum dynamics to the structure of financial markets.</p></div></section>
 <section class="tool-showcase research-showcase" aria-labelledby="research-showcase-title"><div class="container">
 <div class="tool-showcase-heading" data-reveal="up"><span class="tiny-label">FEATURED RESEARCH / OPEN QUANTUM SYSTEMS</span><span class="tool-showcase-status">PREPRINT · NOV 2026</span></div>
