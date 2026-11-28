@@ -42,3 +42,9 @@ Both the Research catalogue cards and the dedicated report-page PDF buttons link
 - The Tools catalogue features **Polymarket LOB lab**, marked **WIP DEMO**, linked to [the live demo](https://hugowei.github.io/polymarket-lob/) and [the source repository](https://github.com/HugoWEI/polymarket-lob).
 - The Research catalogue includes **LIBOR Market Model: calibration & extensions** as the second entry, below the Physics topics and above Hawkes and Big Data.
 - The LMM card has separate links to `papers/lmm/presentation.pdf` (54 pages) and `papers/lmm/thesis.pdf` (79 pages). **Both original PDF documents were uploaded to GitHub** and are accessible through the Research catalogue links. Before wider distribution, ensure publication complies with institutional and employer disclosure requirements.
+
+## HEOM paper (November 2026)
+
+- `papers/heom/tier-elimination.pdf`: paper "Exact deepest-tier elimination for stationary hierarchical equations of motion" (code and data: HugoWEI/nonmarkovian-neural-dynamics, tag v0.2.2-paper).
+- `research/heom-poster.html` (+ `research/heom-poster-convergence.png`): static A4 poster summarising the paper.
+- The Research catalogue now lists five entries, with the paper as entry 01; the physics page links to it.
