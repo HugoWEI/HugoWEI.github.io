@@ -90,6 +90,10 @@
 @media(max-width:780px){.home-motion .site-header{height:64px}.home-motion .header-inner{width:calc(100% - 32px);gap:14px}.home-motion .brand{font-size:19px}.home-motion .nav{display:flex!important;gap:17px;min-width:0}.home-motion .nav a{font-size:16px}.home-motion .opening{height:calc(100vh - 64px);height:calc(100svh - 64px);min-height:320px}.home-motion .opening .wave-scroll{width:52px;height:52px;bottom:39px}.home-motion .wave-scroll svg{width:27px;height:27px}.home-motion .opening .motion-toggle{right:16px;bottom:13px}.home-motion .compact-hero{padding:65px 0 45px;scroll-margin-top:64px}.home-motion .compact-hero-grid h1{font-size:clamp(43px,9vw,64px)}.home-motion .compact-hero-grid .hero-description{font-size:15px}}
 @media(max-width:350px){.home-motion .nav{gap:10px}.home-motion .nav a{font-size:14px}.home-motion .brand{font-size:17px}}
 
+
+/* Prevent the previous mobile dropdown width from affecting the new inline nav. */
+.home-motion .nav{width:auto;flex:0 0 auto}
+@media(max-width:780px){.home-motion .hero-figure svg{top:16%;height:65%}.home-motion .header-inner{justify-content:space-between}.home-motion .nav{margin-left:0}}
 </style>
 </head>
 <body class="home-motion">
