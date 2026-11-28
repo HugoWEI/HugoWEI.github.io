@@ -16,104 +16,68 @@ a{color:#2348C9}a:hover{color:#16307F}
 <body>
 <div style="width: 794px; height: 1123px; box-sizing: border-box; background: #FFFFFF; color: #111A2B; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
 
-  <header style="background: #0E1A33; color: #FFFFFF; padding: 24px 44px 18px; display: flex; flex-direction: column; gap: 9px">
+  <header style="background: #0E1A33; color: #FFFFFF; padding: 22px 44px 18px; display: flex; flex-direction: column; gap: 8px">
     <div style="display: flex; justify-content: space-between; align-items: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #A9B8DA">
       <span>Open quantum systems · Numerical methods</span>
-      <span>November 2026</span>
+      <span>Preprint · November 2026</span>
     </div>
-    <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 29px; line-height: 1.1; letter-spacing: -0.01em; text-wrap: balance">Exact deepest-tier elimination for stationary hierarchical equations of motion</h1>
-    <p style="margin: 0; font-size: 14.5px; line-height: 1.4; color: #D3DCF0; max-width: 660px">A Schur-complement reduction of the HEOM steady-state problem, benchmarked against QuTiP and HierarchicalEOM.jl</p>
-    <div style="display: flex; gap: 18px; align-items: baseline; font-size: 13px; color: #FFFFFF; margin-top: 2px">
-      <span style="font-weight: 600">Hugo Wei</span>
-      <span style="color: #A9B8DA">Independent researcher, Paris</span>
+    <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 28px; line-height: 1.1; letter-spacing: -0.01em; text-wrap: balance">Exact deepest-tier elimination for stationary hierarchical equations of motion</h1>
+    <p style="margin: 0; font-size: 14px; line-height: 1.4; color: #D3DCF0; max-width: 680px">An exact reduction of the HEOM steady-state problem, benchmarked against QuTiP and HierarchicalEOM.jl</p>
+    <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; font-size: 12.5px; margin-top: 2px">
+      <span><span style="font-weight: 600">Hugo Wei</span><span style="color: #A9B8DA; margin-left: 14px">Independent researcher, Paris</span></span>
+      <span style="display: flex; gap: 16px"><a href="https://hugowei.github.io/papers/heom/tier-elimination.pdf" style="color: #9FC0FF">Paper (PDF)</a><a href="https://github.com/HugoWEI/nonmarkovian-neural-dynamics/tree/v0.2.2-paper" style="color: #9FC0FF">Code &amp; data</a></span>
     </div>
   </header>
 
-  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; padding: 16px 44px 0">
-    <div style="border: 1px solid #D5DBE7; border-radius: 10px; padding: 12px 16px; display: flex; flex-direction: column; gap: 4px">
-      <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 30px; line-height: 1; color: #2348C9">3.6–10.4×</span>
-      <span style="font-size: 12px; line-height: 1.35; color: #3C475C">fewer unknowns in the stationary linear system</span>
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; padding: 14px 44px 0">
+    <div style="border: 1px solid #D5DBE7; border-radius: 10px; padding: 11px 16px; display: flex; flex-direction: column; gap: 4px">
+      <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 29px; line-height: 1; color: #2348C9">3.6–10.4×</span>
+      <span style="font-size: 12px; line-height: 1.35; color: #3C475C">reduction in the dimension of the stationary system</span>
     </div>
-    <div style="border: 1px solid #D5DBE7; border-radius: 10px; padding: 12px 16px; display: flex; flex-direction: column; gap: 4px">
-      <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 30px; line-height: 1; color: #2348C9">up to 159×</span>
+    <div style="border: 1px solid #D5DBE7; border-radius: 10px; padding: 11px 16px; display: flex; flex-direction: column; gap: 4px">
+      <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 29px; line-height: 1; color: #2348C9">up to 159×</span>
       <span style="font-size: 12px; line-height: 1.35; color: #3C475C">faster than QuTiP's direct solver (completed runs, 2-core VM)</span>
     </div>
-    <div style="border: 1px solid #D5DBE7; border-radius: 10px; padding: 12px 16px; display: flex; flex-direction: column; gap: 4px">
-      <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 30px; line-height: 1; color: #2348C9">4.9–14.2×</span>
-      <span style="font-size: 12px; line-height: 1.35; color: #3C475C">faster than HierarchicalEOM.jl, same GMRES settings</span>
+    <div style="border: 1px solid #D5DBE7; border-radius: 10px; padding: 11px 16px; display: flex; flex-direction: column; gap: 4px">
+      <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 29px; line-height: 1; color: #2348C9">4.9–14.2×</span>
+      <span style="font-size: 12px; line-height: 1.35; color: #3C475C">acceleration of GMRES, as used by HierarchicalEOM.jl</span>
     </div>
   </div>
 
-  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; padding: 16px 44px 0">
-    <section style="display: flex; flex-direction: column; gap: 8px">
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; padding: 14px 44px 0">
+    <section style="display: flex; flex-direction: column; gap: 7px">
       <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 600; color: #0E1A33"><span style="color: #2348C9; font-family: 'JetBrains Mono', monospace; font-size: 13px; margin-right: 8px">01</span>The problem</h2>
-      <p style="margin: 0; font-size: 12px; line-height: 1.5; color: #2A3447">The stationary HEOM solution is the initial condition for quenches from correlated system–bath equilibrium and the central task in steady-state transport. Its linear system grows combinatorially with hierarchy depth and with the number of bath exponents.</p>
-      <h2 style="margin: 4px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 600; color: #0E1A33"><span style="color: #2348C9; font-family: 'JetBrains Mono', monospace; font-size: 13px; margin-right: 8px">03</span>Model</h2>
-      <p style="margin: 0; font-size: 12px; line-height: 1.5; color: #2A3447">Spinful Anderson impurity, U = 1 meV, ε = −U/2, d = 4. One lead per spin with Lorentzian spectral density J(ω) = ΓW²/[(ω − μ)² + W²], Γ = 0.1 meV, W = 5 meV; Padé expansion with N<sub>k</sub> poles, K = 4(N<sub>k</sub>+1) exponents. T/Γ = 0.3.</p>
+      <p style="margin: 0; font-size: 12px; line-height: 1.5; color: #2A3447">The hierarchical equations of motion (HEOM) describe an open quantum system with environmental memory through a hierarchy of auxiliary density operators (ADOs). Their stationary solution is the initial state for quenches from correlated equilibrium and the central task in steady-state transport, but its linear system grows combinatorially with hierarchy depth.</p>
     </section>
-    <section style="display: flex; flex-direction: column; gap: 8px">
+    <section style="display: flex; flex-direction: column; gap: 7px">
       <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 600; color: #0E1A33"><span style="color: #2348C9; font-family: 'JetBrains Mono', monospace; font-size: 13px; margin-right: 8px">02</span>The reduction</h2>
-      <p style="margin: 0; font-size: 12px; line-height: 1.5; color: #2A3447">Deepest-tier ADOs couple only to the preceding tier, so their block <b style="color: #A63C05">D</b> is block diagonal (diagonal for this model). At stationarity the tier is removed by a Schur complement, with no additional approximation to the truncated system. This builds on the time-derivative truncation of Hou <i>et al.</i> (2015) and Kaspar &amp; Thoss (2021).</p>
-      <div style="background: #F3F5FA; border-radius: 8px; padding: 8px 14px; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.6; color: #0E1A33">(A − B D⁻¹ C) x = 0,&nbsp; Tr ρ₀ = 1<br>y = (x, −D⁻¹C x)</div>
-      <p style="margin: 0; font-size: 12px; line-height: 1.5; color: #2A3447">Tier k holds C(K, k) ADOs; for K ≫ n the deepest tier holds most of the hierarchy (72–90 % in the cases studied).</p>
+      <p style="margin: 0; font-size: 12px; line-height: 1.5; color: #2A3447">ADOs of the deepest tier couple only to the preceding tier, so their block of the generator is block diagonal (diagonal for this model). At stationarity that tier is eliminated exactly, with no additional approximation to the truncated system, and recovered afterwards. Since it holds 72–90 % of all ADOs here, the system shrinks accordingly. This builds on the time-derivative truncation of Hou <i>et al.</i> (2015) and Kaspar &amp; Thoss (2021).</p>
     </section>
   </div>
 
-  <section style="padding: 14px 44px 0; display: flex; flex-direction: column; gap: 8px">
-    <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 600; color: #0E1A33"><span style="color: #2348C9; font-family: 'JetBrains Mono', monospace; font-size: 13px; margin-right: 8px">04</span>Benchmarks (local machine, one thread, medians)</h2>
-    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px">
-      <table style="border-collapse: collapse; font-size: 11.5px; width: 100%">
-        <caption style="caption-side: top; text-align: left; font-size: 11.5px; font-weight: 600; color: #0E1A33; padding-bottom: 4px">Direct solves vs QuTiP</caption>
-        <thead>
-          <tr style="border-bottom: 1.5px solid #0E1A33; text-align: right; color: #0E1A33">
-            <th style="text-align: left; padding: 2px 4px 2px 0; font-weight: 600">unknowns</th>
-            <th style="padding: 2px 4px; font-weight: 600">QuTiP</th>
-            <th style="padding: 2px 0 2px 4px; font-weight: 600">reduced</th>
-          </tr>
-        </thead>
-        <tbody style="font-family: 'JetBrains Mono', monospace; text-align: right; color: #2A3447">
-          <tr style="border-bottom: 1px solid #E1E5EE"><td style="text-align: left; padding: 2px 4px 2px 0">11,152</td><td style="padding: 3px 4px">0.25 s</td><td style="padding: 2px 0 2px 4px">0.046 s</td></tr>
-          <tr style="border-bottom: 1px solid #E1E5EE"><td style="text-align: left; padding: 2px 4px 2px 0">40,272</td><td style="padding: 3px 4px">6.5 s</td><td style="padding: 2px 0 2px 4px">0.55 s</td></tr>
-          <tr style="border-bottom: 1px solid #E1E5EE"><td style="text-align: left; padding: 2px 4px 2px 0">87,824</td><td style="padding: 3px 4px">71.0 s</td><td style="padding: 2px 0 2px 4px; color: #2348C9; font-weight: 600">0.62 s</td></tr>
-          <tr style="border-bottom: 1px solid #E1E5EE"><td style="text-align: left; padding: 2px 4px 2px 0">207,216</td><td style="padding: 2px 4px; color: #A63C05">&gt; 25 min</td><td style="padding: 2px 0 2px 4px">7.1 s</td></tr>
-          <tr><td style="text-align: left; padding: 2px 4px 2px 0">663,184</td><td style="padding: 3px 4px">—</td><td style="padding: 2px 0 2px 4px">153 s</td></tr>
-        </tbody>
-      </table>
-      <table style="border-collapse: collapse; font-size: 11.5px; width: 100%">
-        <caption style="caption-side: top; text-align: left; font-size: 11.5px; font-weight: 600; color: #0E1A33; padding-bottom: 4px">GMRES vs HierarchicalEOM.jl</caption>
-        <thead>
-          <tr style="border-bottom: 1.5px solid #0E1A33; text-align: right; color: #0E1A33">
-            <th style="text-align: left; padding: 2px 4px 2px 0; font-weight: 600">unknowns</th>
-            <th style="padding: 2px 4px; font-weight: 600">default</th>
-            <th style="padding: 2px 4px; font-weight: 600">reduced</th>
-            <th style="padding: 2px 0 2px 4px; font-weight: 600">gain</th>
-          </tr>
-        </thead>
-        <tbody style="font-family: 'JetBrains Mono', monospace; text-align: right; color: #2A3447">
-          <tr style="border-bottom: 1px solid #E1E5EE"><td style="text-align: left; padding: 2px 4px 2px 0">87,824</td><td style="padding: 3px 4px">2.27 s</td><td style="padding: 3px 4px">0.16 s</td><td style="padding: 2px 0 2px 4px; color: #2348C9; font-weight: 600">14.2×</td></tr>
-          <tr style="border-bottom: 1px solid #E1E5EE"><td style="text-align: left; padding: 2px 4px 2px 0">207,216</td><td style="padding: 3px 4px">5.68 s</td><td style="padding: 3px 4px">0.84 s</td><td style="padding: 2px 0 2px 4px">6.8×</td></tr>
-          <tr style="border-bottom: 1px solid #E1E5EE"><td style="text-align: left; padding: 2px 4px 2px 0">663,184</td><td style="padding: 3px 4px">21.95 s</td><td style="padding: 3px 4px">3.62 s</td><td style="padding: 2px 0 2px 4px">6.1×</td></tr>
-          <tr style="border-bottom: 1px solid #E1E5EE"><td style="text-align: left; padding: 2px 4px 2px 0">887,280</td><td style="padding: 3px 4px">87.0 s</td><td style="padding: 3px 4px">16.9 s</td><td style="padding: 2px 0 2px 4px">5.1×</td></tr>
-          <tr><td style="text-align: left; padding: 2px 4px 2px 0">3,885,200</td><td style="padding: 3px 4px">477.7 s*</td><td style="padding: 3px 4px">97.3 s</td><td style="padding: 2px 0 2px 4px">4.9×</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p style="margin: 0; font-size: 10.5px; line-height: 1.4; color: #4A5468">Reduced and QuTiP solutions agree to ≤ 1.2×10⁻¹³. * Full-system GMRES, same settings.</p>
+  <section style="padding: 14px 44px 0; display: flex; flex-direction: column; gap: 7px">
+    <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 600; color: #0E1A33"><span style="color: #2348C9; font-family: 'JetBrains Mono', monospace; font-size: 13px; margin-right: 8px">03</span>Benchmarks</h2>
+    <p style="margin: 0; font-size: 12px; line-height: 1.5; color: #2A3447">Spinful Anderson impurity (U = 1 meV, ε = −U/2), one Lorentzian lead per spin, J(ω) = ΓW²/[(ω − μ)² + W²] with Γ = 0.1 meV, W = 5 meV; stationary states at T/Γ = 0.3 and μ = 0.05 meV. Local machine, one thread, medians of repeated runs.</p>
+    <img src="heom-poster-speed.png" alt="Stationary-solve time against hierarchy size: (a) QuTiP direct solver versus the reduced system, (b) HierarchicalEOM.jl GMRES versus the same GMRES on the reduced system" style="width: 640px; height: auto; display: block; align-self: center">
+    <p style="margin: 0; font-size: 11px; line-height: 1.45; color: #4A5468">(a) Direct solves; maximum absolute difference across all ADOs ≤ 1.2×10⁻¹³; the QuTiP run at 207,216 unknowns was stopped after 25 minutes. (b) HierarchicalEOM.jl's default GMRES and the same GMRES on the reduced system, matrix-free; at 3.9 million unknowns the reference is the matched full-system GMRES rather than the package default.</p>
   </section>
 
-  <section style="padding: 14px 44px 0; display: flex; flex-direction: column; gap: 6px">
-    <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 600; color: #0E1A33"><span style="color: #2348C9; font-family: 'JetBrains Mono', monospace; font-size: 13px; margin-right: 8px">05</span>Application: quench from correlated equilibrium, μ: 0 → 0.05 meV</h2>
-    <img src="heom-poster-convergence.png" alt="Occupation after the quench for increasing hierarchy depth, and the maximum change between successive depths" style="width: 410px; height: auto; display: block; align-self: center">
-    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px">
-      <p style="margin: 0; font-size: 11.5px; line-height: 1.45; color: #2A3447">Initial states computed with the reduction. Depth differences drop by one to two orders of magnitude per tier; N<sub>k</sub> = 3 → 5 changes the occupation as much as depth 2 → 3.</p>
-      <p style="margin: 0; font-size: 11.5px; line-height: 1.45; color: #2A3447">N<sub>k</sub> = 7, depth 4: ⟨n↑⟩(6 ps) = 0.503618, with an estimated numerical uncertainty of order 10⁻⁵ (empirical).</p>
+  <section style="padding: 14px 44px 0; display: flex; flex-direction: column; gap: 7px">
+    <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 600; color: #0E1A33"><span style="color: #2348C9; font-family: 'JetBrains Mono', monospace; font-size: 13px; margin-right: 8px">04</span>Application: quench from correlated equilibrium</h2>
+    <div style="display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: 22px; align-items: center">
+      <img src="heom-poster-convergence.png" alt="Occupation after the quench for increasing hierarchy depth, and the maximum change between successive depths" style="width: 330px; height: auto; display: block">
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <p style="margin: 0; font-size: 11.5px; line-height: 1.45; color: #2A3447">Initial correlated equilibrium at μ = 0, computed with the reduction at each depth, then a sudden shift to μ = 0.05 meV.</p>
+        <p style="margin: 0; font-size: 11.5px; line-height: 1.45; color: #2A3447">Depth differences drop by one to two orders of magnitude per tier; Padé order N<sub>k</sub> = 3 → 5 changes the occupation as much as depth 2 → 3.</p>
+        <p style="margin: 0; font-size: 11.5px; line-height: 1.45; color: #2A3447">N<sub>k</sub> = 7, depth 4: ⟨n↑⟩(6 ps) = 0.503618, estimated numerical uncertainty of order 10⁻⁵.</p>
+      </div>
     </div>
   </section>
 
   <div style="flex: 1"></div>
 
   <footer style="margin: 0 44px; padding: 8px 0 20px; border-top: 1px solid #D5DBE7; display: flex; flex-direction: column; gap: 3px; font-size: 11.5px; color: #4A5468">
-    <span>Paper: <a href="https://hugowei.github.io/papers/heom/tier-elimination.pdf" style="font-family: 'JetBrains Mono', monospace">hugowei.github.io/papers/heom/tier-elimination.pdf</a></span>
+    <span>Paper (preprint): <a href="https://hugowei.github.io/papers/heom/tier-elimination.pdf" style="font-family: 'JetBrains Mono', monospace">hugowei.github.io/papers/heom/tier-elimination.pdf</a></span>
     <span>Code and data: <a href="https://github.com/HugoWEI/nonmarkovian-neural-dynamics/tree/v0.2.2-paper" style="font-family: 'JetBrains Mono', monospace">github.com/HugoWEI/nonmarkovian-neural-dynamics</a> (tag v0.2.2-paper)</span>
   </footer>
 </div>
