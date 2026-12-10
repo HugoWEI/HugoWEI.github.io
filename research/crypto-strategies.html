@@ -35,11 +35,11 @@
 <section class="page-hero catalogue-hero"><div class="container">
 <div class="eyebrow"><span>SYSTEMATIC TRADING / DIGITAL ASSETS</span><span>NEGATIVE RESULTS · DECEMBER 2026</span></div>
 <h1>Crypto strategies research<span class="period">.</span></h1>
-<p>A research log of quantitative cryptocurrency trading hypotheses that did not survive empirical testing. Negative results are worth documenting: they help prevent repeated mistakes and distinguish plausible ideas from economically viable strategies.</p>
+<p>A research log of quantitative cryptocurrency trading hypotheses that did not survive empirical testing or were rejected at the literature-screening stage. Negative results are worth documenting: they help prevent repeated mistakes and distinguish plausible ideas from economically viable strategies.</p>
 <p class="research-policy"><strong>Disclosure policy.</strong> This page deliberately publishes only rejected or insufficiently supported strategies. Successful strategies, proprietary signals, implementation details and live trading systems are not shared. This is a selective record of negative evidence, not a complete account of research activity or investment performance.</p>
 </div></section>
 <section class="section catalogue-section"><div class="container">
-<div class="catalogue-heading"><div><span class="tiny-label">RESEARCH LOG</span><h2>Rejected <em>hypotheses.</em></h2></div><span class="catalogue-count">01 ENTRY</span></div>
+<div class="catalogue-heading"><div><span class="tiny-label">RESEARCH LOG</span><h2>Rejected <em>hypotheses.</em></h2></div><span class="catalogue-count">02 ENTRIES</span></div>
 <div class="catalogue-grid">
 <article class="catalogue-entry" id="funding-rate-arbitrage" aria-labelledby="funding-title">
 <div class="catalogue-main">
@@ -60,6 +60,26 @@
 <p>Frequent reallocation consumes the funding differential through execution costs. Average annualised BTC funding spreads compressed from approximately 12.23% in 2024 to 1.98% in the evaluated 2026 period. A longer-horizon 30-day selection variant with a cost filter produced only +0.009% of portfolio capital in 2026 before omitted risks and costs. The residual economic edge was insufficient to justify the operational and counterparty exposure.</p>
 <div class="decision"><strong>Conclusion:</strong> reject simple dynamic funding-rate selection as a standalone alpha strategy under these assumptions. This is negative evidence for the tested rules, not a proof that every form of funding arbitrage is unprofitable. No live trading performance is claimed.</div>
 <p class="result-note" style="margin-top:16px">Data: <a href="https://github.com/molinamanlio/perp-funding-study/tree/main/data/full" target="_blank" rel="noopener">public historical funding archive</a>. Preliminary independent analysis, not peer-reviewed.</p>
+</div></article>
+<article class="catalogue-entry" id="short-horizon-reversal" aria-labelledby="reversal-title">
+<div class="catalogue-main">
+<div class="catalogue-meta"><span class="catalogue-number">02</span><span class="catalogue-type">REJECTED BASELINE · LITERATURE SCREEN</span><span class="catalogue-year"><time datetime="2026-12-10">10 DEC 2026</time></span></div>
+<div class="catalogue-content"><div><span class="catalogue-category">MARKET MICROSTRUCTURE / SHORT-HORIZON STATISTICAL TRADING</span><h3 id="reversal-title">Unconditional short-horizon mean reversion</h3><p>Can a simple strategy that buys recent losers and sells recent winners capture short-lived cryptocurrency price reversals after transaction costs?</p></div></div></div>
+<div class="entry-detail">
+<h4>Hypothesis</h4>
+<p>Recent price movements may partially reverse as temporary order imbalances dissipate or investors correct earlier overreactions. Negative return predictability, however, does not by itself establish an executable trading profit.</p>
+<h4>Published evidence</h4>
+<p>Xue and Zhou (2026), in <a href="https://doi.org/10.1016/j.jedc.2026.105416" target="_blank" rel="noopener">Diagnostic expectations and cryptocurrency returns</a>, document hourly cryptocurrency return reversals and propose a behavioural explanation. A separate preprint by Kitron and Wengrowicz (2026), <a href="https://arxiv.org/abs/2608.21888" target="_blank" rel="noopener">Short-horizon mean reversion in cryptocurrency markets: a matched cross-market measurement</a>, finds detectable short-horizon reversal but reports a gross trading edge below its benchmark execution costs.</p>
+<table class="results-table"><caption class="result-note">Published 15-minute reversal benchmark (Kitron and Wengrowicz, 2026)</caption><thead><tr><th scope="col">Metric</th><th scope="col">Basis points per trade</th></tr></thead><tbody>
+<tr><th scope="row">Peak gross edge</th><td>+1.3</td></tr>
+<tr><th scope="row">Benchmark round-trip cost</th><td>5.0</td></tr>
+<tr><th scope="row">Implied net edge</th><td class="negative">−3.7</td></tr>
+</tbody></table>
+<p class="result-note">Figures are from the cited preprint and a simple cost subtraction, not an independent backtest or realised trading results. The cost assumption is specific to the study; it is not a universal exchange fee.</p>
+<h4>Why it was rejected</h4>
+<p>The measured gross edge is too small relative to the benchmark cost of entering and exiting positions. Frequent turnover compounds this disadvantage. Bid–ask bounce, adverse selection and execution delays also need to be ruled out before treating measured return reversal as tradable alpha.</p>
+<div class="decision"><strong>Conclusion:</strong> reject unconditional short-horizon reversal as a standalone candidate for deployment on the available evidence. This is a literature-based research prioritisation decision, not a completed independent empirical rejection. It does not rule out every form of conditional mean reversion.</div>
+<p class="result-note" style="margin-top:16px">Independent historical replication remains incomplete: archive access was unavailable in the initial research environment. No live trading performance is claimed.</p>
 </div></article>
 </div></div></section>
 </main>
