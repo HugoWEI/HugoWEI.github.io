@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a1019"><meta name="description" content="Negative empirical results from systematic cryptocurrency trading research.">
+<title>Crypto strategies research — Hugo Wei</title>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=DM+Sans:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/styles.css"><link rel="stylesheet" href="../assets/compact.css">
+<style>
+.crypto-log .entry-detail{padding:clamp(20px,4vw,36px);line-height:1.75}
+.crypto-log .entry-detail h4{font-size:17px;margin:24px 0 7px}
+.crypto-log .entry-detail p{margin:0 0 12px;max-width:85ch}
+.crypto-log .entry-detail a{color:#a9d8f1;text-decoration:underline;text-underline-offset:3px}
+.crypto-log .results-table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px;font-variant-numeric:tabular-nums}
+.crypto-log .results-table th,.crypto-log .results-table td{padding:12px 10px;text-align:right;border-bottom:1px solid var(--rule,#394352)}
+.crypto-log .results-table th:first-child,.crypto-log .results-table td:first-child{text-align:left}
+.crypto-log .results-table thead th{font-weight:600;color:#a8bacb}
+.crypto-log .negative{color:#e5a89e}.crypto-log .neutral{color:#b4c5d6}
+.crypto-log .research-policy{border-left:2px solid #a9d8f1;padding-left:17px;margin-top:24px;max-width:82ch}
+.crypto-log .result-note{font-size:13px;color:#a8bacb}
+.crypto-log .decision{border-top:1px solid var(--rule,#394352);padding-top:18px;margin-top:20px}
+@media(max-width:480px){.crypto-log .results-table{font-size:12px}.crypto-log .results-table th,.crypto-log .results-table td{padding:10px 5px}}
+</style></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="container header-inner">
+<a class="brand" href="../index.html" aria-label="Hugo Wei homepage"><span class="brand-symbol">H<span class="brand-dot">.</span>W</span><span class="brand-word">HUGO WEI<br><em>RESEARCH &amp; WORK</em></span></a>
+<nav class="nav" aria-label="Main navigation"><a href="../index.html">Home</a><a href="../research/index.html" class="is-active" aria-current="page">Research</a><a href="../tools/index.html">Tools</a></nav>
+<a class="header-link" href="https://github.com/HugoWEI" rel="noopener" target="_blank">GITHUB <span aria-hidden="true">↗</span></a>
+<button class="mobile-menu" type="button" aria-expanded="false" aria-label="Toggle menu">☰</button>
+</div></header>
+<main id="main" class="crypto-log">
+<section class="page-hero catalogue-hero"><div class="container">
+<div class="eyebrow"><span>SYSTEMATIC TRADING / DIGITAL ASSETS</span><span>NEGATIVE RESULTS · DECEMBER 2026</span></div>
+<h1>Crypto strategies research<span class="period">.</span></h1>
+<p>A research log of quantitative cryptocurrency trading hypotheses that did not survive empirical testing. Negative results are worth documenting: they help prevent repeated mistakes and distinguish plausible ideas from economically viable strategies.</p>
+<p class="research-policy"><strong>Disclosure policy.</strong> This page deliberately publishes only rejected or insufficiently supported strategies. Successful strategies, proprietary signals, implementation details and live trading systems are not shared. This is a selective record of negative evidence, not a complete account of research activity or investment performance.</p>
+</div></section>
+<section class="section catalogue-section"><div class="container">
+<div class="catalogue-heading"><div><span class="tiny-label">RESEARCH LOG</span><h2>Rejected <em>hypotheses.</em></h2></div><span class="catalogue-count">01 ENTRY</span></div>
+<div class="catalogue-grid">
+<article class="catalogue-entry" id="funding-rate-arbitrage" aria-labelledby="funding-title">
+<div class="catalogue-main">
+<div class="catalogue-meta"><span class="catalogue-number">01</span><span class="catalogue-type">REJECTED BASELINE</span><span class="catalogue-year"><time datetime="2026-12-10">10 DEC 2026</time></span></div>
+<div class="catalogue-content"><div><span class="catalogue-category">PERPETUAL FUTURES / CROSS-EXCHANGE CARRY</span><h3 id="funding-title">Funding-rate spread arbitrage</h3><p>Can a market-neutral portfolio profit by systematically chasing differences in perpetual futures funding rates across exchanges?</p></div></div></div>
+<div class="entry-detail">
+<h4>Hypothesis</h4>
+<p>Short a perpetual future on the venue with higher expected funding and take an offsetting long position on another venue. The funding differential should generate income with limited directional exposure. Reallocate capital according to previously observed funding rates.</p>
+<h4>Empirical test</h4>
+<p>BTC, ETH and SOL on Hyperliquid and Binance, from January 2024 to September 2026. The benchmark processed 107,984 raw archived funding records and retained 985 complete aligned days. Selection was based on previously settled rates, using equal single-leg notionals of 40% of portfolio capital and an assumed 25 basis points of round-trip execution costs per unit of single-leg notional.</p>
+<table class="results-table"><caption class="result-note">Funding P&amp;L after assumed execution costs, as a percentage of portfolio capital</caption><thead><tr><th scope="col">Strategy</th><th scope="col">2024</th><th scope="col">2025</th><th scope="col">2026*</th></tr></thead><tbody>
+<tr><th scope="row">Daily selection</th><td class="negative">−29.44%</td><td class="negative">−33.97%</td><td class="negative">−24.11%</td></tr>
+<tr><th scope="row">Weekly selection</th><td class="negative">−0.83%</td><td class="negative">−3.44%</td><td class="negative">−2.85%</td></tr>
+<tr><th scope="row">7-day rolling forecast</th><td class="negative">−1.14%</td><td class="negative">−3.15%</td><td class="negative">−2.82%</td></tr>
+</tbody></table>
+<p class="result-note">*2026 through 13 September; partial-year, non-annualised results. Funding-only benchmark, not realised returns or a full mark-to-market backtest. Basis movements, financing, liquidation and counterparty losses are excluded. Incomplete windows were omitted.</p>
+<h4>Why it failed</h4>
+<p>Frequent reallocation consumes the funding differential through execution costs. Average annualised BTC funding spreads compressed from approximately 12.23% in 2024 to 1.98% in the evaluated 2026 period. A longer-horizon 30-day selection variant with a cost filter produced only +0.009% of portfolio capital in 2026 before omitted risks and costs. The residual economic edge was insufficient to justify the operational and counterparty exposure.</p>
+<div class="decision"><strong>Conclusion:</strong> reject simple dynamic funding-rate selection as a standalone alpha strategy under these assumptions. This is negative evidence for the tested rules, not a proof that every form of funding arbitrage is unprofitable. No live trading performance is claimed.</div>
+<p class="result-note" style="margin-top:16px">Data: <a href="https://github.com/molinamanlio/perp-funding-study/tree/main/data/full" target="_blank" rel="noopener">public historical funding archive</a>. Preliminary independent analysis, not peer-reviewed.</p>
+</div></article>
+</div></div></section>
+</main>
+<footer class="footer"><div class="container footer-inner"><div><a href="../index.html" class="footer-mark">HUGO WEI<span> / RESEARCH</span></a><p>Applied mathematics, finance and computational research.</p></div><div class="footer-right"><a href="../research/index.html">Research</a><a href="../tools/index.html">Tools</a><a href="../about/index.html">About</a><a href="https://github.com/HugoWEI" rel="noopener" target="_blank">GitHub ↗</a><a href="https://www.linkedin.com/in/hugowei/" rel="noopener" target="_blank">LinkedIn ↗</a><span class="footer-meta">© 2026 Hugo Wei · Original team members credited on report pages.</span></div></div></footer>
+<script defer src="../assets/app.js"></script><script defer src="../assets/compact.js"></script>
+<script defer src="/assets/analytics.js"></script>
+</body></html>
