@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#36243f"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="robots" content="noindex"><title>The Secret Life of Timi</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;overflow:hidden;height:100%;background:#302137;color:#ffefcd;font:600 16px/1.3 "Avenir Next","Trebuchet MS",system-ui,sans-serif;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
+svg{display:block;width:100%;height:100%;overflow:visible;pointer-events:none}
+button{color:inherit;border:0;background:none;font:inherit;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;touch-action:manipulation;transition:scale .16s}
+button:hover{filter:brightness(1.09)}button:active{scale:.95}button:disabled{opacity:.52;cursor:default}button:focus-visible{outline:3px solid #fff}
+#room,#world,#field,#overlay{position:absolute;inset:0}#room{pointer-events:none}#field{max-width:155dvh;margin:auto;touch-action:manipulation}
+header,footer,#quest,#toast{position:absolute;z-index:200;display:flex;align-items:center;justify-content:center;gap:10px}
+header{top:max(env(safe-area-inset-top),18px);left:3%;right:3%;justify-content:space-between}
+.brand{font-family:Georgia,serif;text-shadow:0 2px 0 #461f3c,0 1px 9px #481e35;font-size:clamp(23px,2.4vw,36px);line-height:1;font-weight:900;text-align:left;gap:10px}
+.brand small{font:800 .73rem/1.3 system-ui;display:block;letter-spacing:2px;text-transform:uppercase}.brand b{color:#ffce71;font-style:italic}
+.brand svg{height:58px;width:62px;transform:rotate(-9deg)}
+.row{display:flex;align-items:center;gap:8px}.pill,#quest,footer,#toast{background:#35213fee;box-shadow:0 4px 0 #26152f77,0 9px 24px #29182e35;border:2px solid #b9796970;border-radius:22px}
+.pill{min-height:45px;padding:8px 14px;gap:7px;font-size:.95rem;font-weight:800}.pill svg{width:24px;height:24px}
+#sound{width:45px;padding:8px}.counter{color:#ffd27b}.counter svg{width:26px;height:26px}
+#quest{top:max(calc(env(safe-area-inset-top) + 60px),14%);left:50%;transform:translateX(-50%);white-space:nowrap;gap:10px;color:#522c39;background:#fff0c8;border:3px solid #c17a56;border-radius:18px;padding:8px 14px;box-shadow:0 4px 0 #693941,0 8px 19px #311b3466}
+#quest svg{width:33px;height:33px}#quest strong{font-size:1.04rem}#quest small{display:block;color:#9b4e43;font-size:.78rem;text-align:left}
+#quest em{font-size:1rem;background:#753d50;color:#fff4d8;border-radius:30px;font-style:normal;padding:5px 9px}
+footer{bottom:max(15px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);padding:6px;gap:2px;border-radius:25px;border-color:#976368}
+footer button{flex-direction:column;gap:2px;width:clamp(66px,10vw,94px);height:68px;font-size:.89rem;font-weight:800;border-radius:17px}
+footer button:hover{background:#634056}footer svg{width:36px;height:36px;filter:drop-shadow(0 2px 1px #250e2c99)}
+#switch{background:#705165}#switch svg{height:40px;width:40px}
+.obj{position:absolute;transform:translate(-50%,-50%);will-change:left,top}
+.obj svg{filter:drop-shadow(0 3px 1px #2c152c33)}
+#timi{width:clamp(118px,min(26vw,27dvh),255px);aspect-ratio:240/210;z-index:35;transition:left 2.8s ease-in-out,top 2.8s ease-in-out}
+#timi.riding{transition-duration:.55s}.breath{animation:breathe 2.2s ease-in-out infinite;transform-origin:0 68px}.blink{animation:blink 4.7s infinite;transform-origin:37px -15px}
+@keyframes breathe{50%{transform:scale(1.015,.95)}}@keyframes blink{0%,44%,48%,100%{transform:scaleY(1)}46%{transform:scaleY(.07)}}
+@keyframes hover{50%{transform:translateY(-5px) rotate(5deg)}}@keyframes glow{50%{opacity:.35}}
+.seed,.light,.pad{width:clamp(44px,6.7dvh,68px);height:clamp(44px,6.7dvh,68px);z-index:115}
+.seed svg,.light svg{animation:hover 2s ease-in-out infinite;filter:drop-shadow(0 2px 1px #8e4a36) drop-shadow(0 0 7px #ffda77)}
+.seed:before,.light:before{content:'✦';position:absolute;right:-1px;top:-4px;color:#fff6ae;animation:glow 1.5s infinite}
+.fort{width:clamp(83px,min(20vw,21dvh),190px);aspect-ratio:1;transform:translate(-50%,-75%);z-index:25}
+.player{z-index:70;width:clamp(51px,min(13vw,12dvh),114px);aspect-ratio:108/136;transform:translate(-50%,-87%);transition:left .48s ease-out,top .48s ease-out;pointer-events:none}
+.player.on{z-index:76}.on:after{content:'';position:absolute;bottom:1%;width:88%;height:15%;border-radius:50%;border:2px solid #fff193;box-shadow:0 0 7px #ffd17b;z-index:-1}
+.player:before{content:attr(data-label);position:absolute;top:-14px;font-size:.8rem;font-weight:900;color:#fff4de;padding:2px 9px;background:#30233ed9;border-radius:11px}
+.player.on:before{color:#402338;background:#ffdd7b}
+.pad{width:clamp(65px,10dvh,99px);border:4px solid #fff1be;background:#45c6dd;color:#34213c;border-radius:50%;box-shadow:0 6px #327088,0 0 15px #8fffff;z-index:60}.pad.b{background:#ff99ad;box-shadow:0 6px #994658,0 0 15px #ff9aaf}.pad.lit{background:#ffef80;box-shadow:0 0 25px #ffb346}
+#toast{display:none;pointer-events:none;bottom:calc(max(15px,env(safe-area-inset-bottom)) + 96px);padding:9px 16px;left:50%;transform:translateX(-50%);max-width:91%;width:max-content;font-size:.94rem;text-align:center}
+#overlay{background:#2011287d;z-index:300;display:grid;place-items:center;backdrop-filter:blur(4px);padding:12px}
+#overlay[hidden]{display:none}
+article{position:relative;background:#fff1d2;color:#482938;border-radius:28px;border:4px solid #b16151;width:min(410px,100%);box-shadow:0 6px #543046,0 22px 65px #1a0b29aa;text-align:center;padding:24px 18px;max-height:90dvh;overflow:auto;overscroll-behavior:contain}
+h2{font:900 1.65rem Georgia;margin:2px 22px 14px}p{margin:12px 0;line-height:1.45}article small{font-size:.87rem;font-weight:600;display:block;margin:10px 0}
+.close{position:absolute;right:9px;top:10px;font-size:1.7rem;width:38px;height:38px;background:#edd4af;border-radius:50%}
+.action,.tile,input{min-height:46px;padding:10px 12px;width:100%;border-radius:15px;background:#ffdfac;color:#572a3d;border:2px solid #d49165;box-shadow:0 3px #be7854;font-weight:800;margin:7px 0}
+.action.primary,.selected{background:#285e69;color:white;border-color:#224451;box-shadow:0 3px #173343}.action svg{width:28px;height:28px;margin-right:6px}
+.tiles{display:grid;gap:8px;grid-template-columns:repeat(3,1fr)}.tile{flex-direction:column;font-size:.82rem;padding:6px 1px;gap:4px;margin:2px 0}.tile svg{width:100%;height:72px}
+input{font:800 1.1rem system-ui;letter-spacing:2px;text-transform:uppercase;text-align:center;background:#fffbef;user-select:text;-webkit-user-select:text}
+.code{font:900 1.6rem monospace;letter-spacing:3px;user-select:all;-webkit-user-select:all;color:#275c6b}
+#legend{text-align:left;margin:12px auto;font-size:.95rem;display:grid;gap:8px}.badge{width:100px;margin:auto}
+.pop{position:absolute;pointer-events:none;animation:float 1.3s forwards;font-size:32px;color:#ffacbd;z-index:150;text-shadow:0 2px #9a3540}
+@keyframes float{100%{transform:translateY(-80px) rotate(15deg);opacity:0}}
+@media(max-width:620px){
+header{gap:4px;top:max(env(safe-area-inset-top),12px)}.row{gap:5px}.brand{gap:4px;font-size:23px}.brand small{font-size:10px;letter-spacing:1.2px}.brand svg{display:none}.pill{gap:4px;padding:6px 9px;min-height:40px;font-size:.88rem}#sound{width:40px}
+#quest{top:max(calc(env(safe-area-inset-top) + 55px),13%);padding:6px 10px;gap:7px}#quest strong{font-size:.96rem}#quest svg{width:28px}
+footer{width:96%;padding:5px 3px;max-width:405px}footer button{height:61px;flex:1;font-size:.81rem}footer svg{width:31px;height:31px}
+.player:before{top:-17px;font-size:12px}.counter svg{width:20px}#toast{font-size:.84rem;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 84px)}
+}
+@media(max-height:550px){
+header{top:6px;left:3%;right:3%}.brand{font-size:20px}.brand svg{display:none}.pill{min-height:35px;padding:4px 7px}#sound{width:36px}
+#quest{top:12%;padding:4px 8px;gap:4px}#quest small{display:none}#quest strong{font-size:.87rem}#quest svg{width:21px;height:21px}#quest em{font-size:.8rem;padding:3px 6px}
+footer{bottom:4px;padding:3px}footer button{flex-direction:row;width:auto;padding:5px 10px;height:40px;font-size:.8rem}footer svg,#switch svg{width:25px;height:25px}#timi{min-width:0;width:27dvh}.player{width:12dvh}.fort{width:22dvh}.player:before{font-size:10px;top:-10px}.seed,.light{width:37px;height:37px}#toast{bottom:60px;font-size:.8rem}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body>
+<div id="room"></div><main id="world"><div id="field"><button class="obj" id="timi" aria-label="Visit Timi"></button><div id="objects"></div><div class="obj player" id="p0"></div><div class="obj player" id="p1"></div></div></main>
+<header><button class="brand" data-do="journal"><span><small>The Secret</small>Life of <b>Timi</b></span></button><div class="row"><button id="bag" aria-label="Seed pouch" class="pill counter" data-do="petmenu"></button><button class="pill" data-do="sound" id="sound" aria-label="Toggle sound"></button><button id="duo" class="pill" data-do="duo"></button></div></header>
+<button id="quest" data-do="journal"></button>
+<footer></footer><div id="toast" role="status"></div>
+<div id="overlay" hidden><article role="dialog" aria-modal="true" aria-labelledby="heading"></article></div>
+<script>
+const drops=[[12,39],[39,71],[85,40],[61,82],[20,83],[71,64]]
+const lights=[[13,48],[76,78],[47,39],[24,80],[90,50]]
+const bases=[[22,57],[78,57]],pads=[[35,70],[65,70]]
+function start(){
+  return {p:[[36,61,0],[64,61,1]],fort:[0,0],items:[],fed:0,stars:[],stage:0,ride:-1,pet:0,story:0,action:"",last:[],by:0}
+}
+function move(s,i,x,y){s.p[i][0]=x;s.p[i][1]=y}
+function act(s,i,a){
+  const k=a.n,t=a.type,p=s.p[i],f=s.fort,other=1-i
+  const idx=(length)=>Number.isInteger(k)&&k>=0&&k<length
+  const go=([x,y])=>move(s,i,x,y)
+  let msg=''
+  switch(t){
+    case 'walk':
+      if(!Number.isFinite(a.x)||!Number.isFinite(a.y))return
+      move(s,i,Math.min(94,Math.max(6,Math.round(a.x))),Math.min(86,Math.max(36,Math.round(a.y))))
+      break
+    case 'dress':
+      if(!idx(s.stage===4||s.story?7:6))return
+      p[2]=k;break
+    case 'seed':
+      if(!idx(6)||s.items.includes(k))return
+      go(drops[k]);s.items.push(k);msg='+1 sunflower seed';break
+    case 'feed':
+      if(s.items.length===s.fed)return
+      s.fed++;s.pet++; msg=['','A cheek full of sunshine!','There’s room in the other cheek.','Timi trusts you. Hop on!'][s.fed]||'Happy little squeaks!'
+      break
+    case 'pet':
+      s.pet++;msg=['Timi squeaks in his sleep.','A tiny paw high five!','Timi smells like toast.','Timi wants a chin scratch.'][s.pet%4];break
+    case 'ride':
+      if(s.fed<3||s.ride===other)return
+      s.ride=s.ride===i?-1:i;msg=s.ride===i?'Tap the rug to steer Timi.':'Back on your feet!';break
+    case 'build':case 'prank':
+      if(!idx(2))return
+      if(t==='build'){
+        if(f[k]>=3)return
+        f[k]++;msg=f[k]===3?'Fort complete!':k===i?'A little more shelter.':'Teamwork! +1 piece'
+      }else{
+        if(!f[k])return
+        f[k]--;msg='Yoink! One piece back in the box.'
+      }
+      go([bases[k][0]+(k?-7:7),63]);break
+    case 'zoom':
+      if(s.fed<3||!idx(2)||!f[k])return
+      s.ride=-1;f[k]--;s.pet++;s.zoom=[k,Date.now()];msg='Timi knocked a piece loose!';break
+    case 'light':
+      if(s.stage!==2||!idx(5)||s.stars.includes(k))return
+      s.stars.push(k);go(lights[k]);msg='A lost star!';break
+    case 'pad':
+      if(s.stage!==3)return
+      go(pads[i]);break
+    case 'again':
+      if(s.stage!==4)return
+      s.items=[];s.fed=0;s.ride=-1;s.stars=[];s.fort=[0,0];s.stage=0;s.story++;s.p.forEach((v,j)=>move(s,j,36+j*28,61));msg='Another night, another adventure.';break
+    default:return
+  }
+  if(['pad','light','seed','build','prank'].includes(t)&&s.ride===i)s.ride=-1
+  if(s.stage===0&&s.fed>=3){s.stage=1;msg='Timi found a box of building pieces!'}
+  if(s.stage===1&&f[0]+f[1]===6){s.stage=2;msg='The forts are up. The stars fell out!'}
+  if(s.stage===2&&s.stars.length===5){s.stage=3;msg='Stand on both moon buttons!' }
+  if(s.stage===3&&s.p.every(([x,y],j)=>x===pads[j][0]&&y===pads[j][1])){s.stage=4;msg='You lit up the bedroom!'}
+  s.by=i;s.action=msg
+  return true
+}
+
+
+const svg=(v,b)=>`<svg viewBox="${v}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${b}</svg>`, many=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
+const path=(d,c,stroke='none',w=1)=>`<path d="${d}" fill="${c}" stroke="${stroke}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`
+const ellipse=(x,y,r,h,c)=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${h}" fill="${c}"/>`
+const box=(x,y,w,h,r,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`
+const group=(tr,b)=>`<g transform="${tr}">${b}</g>`
+const star=(x,y,r,c='#ffe18a')=>group(`translate(${x} ${y}) scale(${r/10})`,path('M-2 -8Q0 -13 2 -8L4 -4L9 -3Q13 -2 9 2L6 5L7 9Q7 13 3 11L0 9L-4 11Q-8 13 -7 8L-6 5L-10 1Q-13 -2 -9 -3L-4 -4Z',c))
+const shine=(x,y,r,c='#fff6be')=>group(`translate(${x} ${y}) scale(${r/10})`,path('M0 -12Q1 -1 8 0Q1 1 0 12Q-1 1 -8 0Q-1 -1 0 -12',c))
+const ink='#352038',cream='#fff0c8',peach='#ffac8b',pink='#ee647c',teal='#53d5c9'
+function icon(name){
+const g={
+seed:path('M9 33Q-2 23 22 5Q26 2 28 8C39 33 21 43 9 33Z','#ffb33f','#763d37',2.4)+path('M13 29Q9 23 22 11Q16 22 18 30Z','#fff2ab')+path('M22 30Q28 26 26 16','none','#cb652e',3),
+star:star(20,19,16,'#ffb526')+star(20,18,13,'#fff59b')+shine(33,6,6),
+paw:ellipse(20,26,13,10,pink)+many(4,i=>ellipse(6+9.4*i,[17,10,10,17][i],4,5.5,pink)),
+shirt:path('M3 11L13 5Q20 15 27 5L37 11L33 21L29 19V35H11V19L7 21Z','#f47d8b','#743952',2.5)+star(20,23,5,cream),
+fort:path('M5 33V17H35V33Z','#d1794e',ink,2)+path('M2 19L20 4L38 19Z','#ffbe65',ink,2)+path('M15 33V27A5 5 0 0 1 25 27V33','#6a3545')+box(8,21,5,6,1,cream),
+book:box(6,4,28,34,5,'#5e3a58')+box(9,5,24,31,3,'#fff0c0')+box(6,3,28,29,4,'#47b3ab')+box(10,3,2,29,1,'#297b83')+star(22,16,7),
+duo:many(2,i=>group('translate('+i*16+' '+(i*3)+')',ellipse(12,12,7,7,cream)+path('M2 31Q2 20 12 20Q22 20 22 31Z',cream))),
+sound:path('M4 16H11L20 8V32L11 24H4Z',cream)+path('M26 14Q32 20 26 26M31 9Q42 20 31 31','none',cream,3),
+mute:path('M4 16H11L20 8V32L11 24H4Z',cream)+path('M26 16L35 25M35 16L26 25','none',cream,3),
+heart:path('M20 35Q-6 18 6 8Q13 3 20 11Q27 3 34 8Q46 18 20 35',pink)
+};return svg('0 0 40 40',g[name])}
+function hamster(){
+return svg('-120 -120 240 210',`<defs>
+<radialGradient id="fur" cx="44%" cy="20%" r="80%"><stop stop-color="#4a4155"/><stop offset=".54" stop-color="#282335"/><stop offset="1" stop-color="#141220"/></radialGradient>
+<radialGradient id="tuft"><stop stop-color="#53445a"/><stop offset="1" stop-color="#312839"/></radialGradient></defs>`+
+ellipse(0,68,93,15,'#25163666')+
+`<g class="breath">`+
+many(2,i=>group('scale('+(i?-1:1)+' 1)',ellipse(57,-65,30,31,'#171423')+ellipse(57,-68,27,26,'#44364e')+ellipse(56,-65,20,20,'#9b576f')+ellipse(54,-62,15,14,'#f29895')+path('M37 -83Q57 -104 78 -81','none','#87616c',3)))+
+path('M-89 -4Q-86 -68 -26 -80L-31 -86L-9 -83Q-6 -90 5 -91L1 -84L19 -87L17 -81Q79 -76 88 -11C112 27 78 66 44 71Q0 80 -46 71Q-115 54 -89 -4Z','url(#fur)','#18111e',4)+
+path('M-79 -39Q-65 -70 -26 -77Q-63 -65 -79 -39','#a8828a')+
+path('M-43 64Q-44 20 0 24Q46 21 43 64Q3 85 -43 64','url(#tuft)')+
+many(2,i=>group('scale('+(i?-1:1)+' 1)',
+ellipse(46,68,16,8,'#ce7982')+ellipse(46,65,15,7,'#ffb6a2')+
+ellipse(54,5,14,7,'#bb5f72')+path('M47 6L50 2M54 7L57 3','none','#ffac9f',2.6)+
+`<g class="blink">`+ellipse(37,-15,13,15,'#665368')+ellipse(37,-16,13,15,'#0d0a17')+ellipse(33,-22,5,5,'#fff8df')+ellipse(42,-11,2.4,2.4,'white')+'</g>'+
+path('M70 3L101 -3M71 10L104 13M69 16L94 26','none','#c99da4',2)+
+path('M37 39Q32 25 19 29Q8 36 20 44Q31 51 37 39','#faab9e','#251423',2)+
+path('M24 32L27 36M19 36L22 39','none','#bd7481',1.8)))+
+path('M-14 3Q-9 12 0 3Q9 12 14 3M0 -4V3','none','#100d17',3)+
+path('M-7 -7Q-8 -11 0 -11Q11 -11 6 -6L1 -2Q-1 0 -7 -7','#ffad9f')+ellipse(-2,-9,2,1,'#ffe2cb')+'</g>')}
+const outfits=['Sky scout','Cherry beret','Matcha frog','Night cat','Honey bear','Plum mage','Star keeper']
+function avatar(n,i){
+const color=['#49bad2','#f25570','#89c769','#635979','#e99330','#9857cb','#28387f'][n],hair=i?'#512c38':'#302036',skin='#ffca99'
+return svg('-54 -67 108 136',ellipse(0,57,37,8,'#321a4455')+
+(i?box(-34,-21,68,60,15,hair):'')+
+many(2,j=>group('scale('+(j?-1:1)+' 1)',box(4,31,14,23,5,ink)+box(4,48,20,10,4,'#5b3648')+box(4,51,19,4,2,cream)+ellipse(23,30,7,8,skin)))+
+path('M-19 10L-27 30L-20 32L-23 44H23L20 32L27 30L19 10Z',color,ink,3)+
+path('M-15 17Q0 30 15 17L11 13H-11',cream)+star(0,33,5)+
+ellipse(0,-7,36,32,hair)+ellipse(0,-3,31,25,skin)+
+path(i?'M-33 10L-34 -26H34L33 11Q28 -7 14 -14Q1 -5 -21 -7L-12 -14Q-19 -13 -26 -7L-28 11Z':'M-32 2L-32 -29H32L32 3L21 -13L12 -7L10 -14L-9 -6L-7 -13L-24 -9Z',hair)+
+many(2,j=>group('scale('+(j?-1:1)+' 1)',ellipse(13,1,3.8,5.6,ink)+ellipse(12,-1,1.3,1.5,'white')+ellipse(20,9,5,2.8,'#f58278')))+path('M-4 9Q0 13 4 9','none',ink,1.8)+
+(n===3?path('M-34 -25L-29 -53L-10 -36H10L29 -53L34 -25Z',color,ink,3):'')+
+([2,4].includes(n)?many(2,j=>ellipse(j?21:-21,-39,11,11,color)+ellipse(j?21:-21,-39,6,6,n===2?ink:peach)):'')+
+(n===5||n===6?path('M-39 -25Q-24 -29 -11 -56Q-4 -69 23 -56L12 -49L33 -24Z',color,ink,3):n===1?path('M-38 -19Q-54 -38 -10 -47L-9 -53H-2L0 -47Q36 -46 40 -27Q43 -14 28 -18Z',color,ink,3):path('M-35 -19Q-36 -43 0 -44Q36 -43 35 -19',color,ink,3))+
+box(-37,-26,74,10,5,n===1?'#bd344f':color)+path('M-31 -24H12','none','#ffffff60',3)+star(19,-23,7,n===6?'#ffee61':cream))}
+
+function fort(i,n){
+let c=i?'#ef6586':'#47b9c9',dark=i?'#ab4666':'#28798d'
+return svg('-68 -108 136 136',ellipse(0,7,60,15,'#35213666')+
+(n===0?`<ellipse cx="0" cy="0" rx="53" ry="15" stroke="#ffe8be" stroke-width="3" stroke-dasharray="6 6" fill="#61395344"/>`:'')+
+(n?box(-52,-16,104,27,8,'#6e3740')+box(-51,-17,102,19,6,'#d89452')+box(-45,-14,90,4,2,'#fec978'):'')+
+(n>=2?box(-43,-47,86,52,4,'#e1a061')+box(-42,-40,84,6,0,'#bf7951')+path('M-16 5V-12A16 16 0 0 1 16 -12V5','#6a3545')+many(2,j=>box(j?23:-36,-25,13,16,3,'#824552')+box(j?25:-34,-23,9,12,2,cream)):'')+
+(n===3?path('M-56 -38Q-61 -38 -57 -44L-2 -83Q1 -86 6 -81L57 -44Q61 -38 55 -38Z',dark,ink,3)+path('M-57 -43L0 -84L57 -43Z',c)+star(0,-59,9):'')+
+group('translate('+(n>1?-39:0)+' '+(n>1?-43:0)+')',box(-2,-54,5,58,2,'#7e4750')+box(-2,-54,2,56,1,cream)+path('M1 -54L41 -47L30 -36L40 -27L1 -30Z',c,ink,2)+star(17,-42,7)+ellipse(0,-55,4,4,'#ffb654'))+
+(n===0?ellipse(0,-4,14,14,'#fff0c8')+path('M-6 -4H6M0 -10V2','none',dark,4):''))}
+function bedroom(){
+const W=innerWidth,H=innerHeight,w=W/H*900,mid=w/2,u=Math.min(1.3,Math.max(.58,w/960)),L=mid-Math.min(mid,720),R=w-L
+let rand=117,rr=()=>((rand=rand*16807%2147483647)/2147483647)
+const grad=(id,c,d,rad=false)=>`<${rad?'radialGradient':'linearGradient'} id="${id}" ${rad?'':'x2="0" y2="100%"'}><stop stop-color="${c}"/><stop offset="1" stop-color="${d}"/></${rad?'radialGradient':'linearGradient'}>`
+const glow=(x,y,r)=>ellipse(x,y,r,r,'url(#glow)')
+const plant=group('translate(0 0)',many(9,i=>group('rotate('+(i-4)*16+') scale('+(i%2?.78:1)+')',path('M0 0Q-48 -64 0 -99Q42 -50 0 0',i%2?'#347875':'#4c9f86','#344456',2)+path('M0 0L-1 -85','none','#9ec780',2)))+path('M-38 -5H38L28 50H-28Z','#c46b57')+box(-42,-8,84,17,5,'#f79864')+many(5,j=>ellipse(-24+12*j,25,3,3,cream)))
+const book=(x,y,a,b,c)=>box(x,y,a,b,6,c)+box(x+7,y+3,a-10,b-7,4,'#ffd991')+box(x+17,y+b/2,a-20,2,1,'#c38760')
+const spool=box(-32,-55,64,61,6,'#c26c45')+box(-26,-52,52,56,5,'#ec6781')+many(7,j=>path('M-25 '+(-49+j*8)+'l50 6','none','#ffac94',3))+ellipse(0,-54,34,8,'#fbc97a')+ellipse(0,-54,13,4,'#955035')+box(-34,-2,68,9,4,'#df9056')
+const windowW=Math.min(380,w*.48),z=windowW/360
+let room=`<defs>${grad('wall','#392344','#ab5968')}${grad('floor','#ad5d54','#52293f')}${grad('sky','#1a2052','#a865ae')}${grad('mat','#598b9c','#315072',true)}${grad('glow','#ffbe55bb','#ff974400',true)}${grad('quilt','#e57888','#ad4a62')}<pattern id="knit" width="11" height="9" patternUnits="userSpaceOnUse"><path d="M1 1L5 5L9 1" stroke="#d3fff2" opacity=".075" fill="none" stroke-width="2"/></pattern><pattern id="stripe" width="54" height="50" patternUnits="userSpaceOnUse"><path d="M0 0V50" stroke="#ffcb88" opacity=".06" stroke-width="22"/></pattern></defs>`
+room+=box(0,0,w,320,0,'url(#wall)')+box(0,0,w,320,0,'url(#stripe)')+box(0,270,w,45,0,'#723d55')+box(0,272,w,6,0,'#d08070')+box(0,308,w,600,0,'url(#floor)')
+room+=many(13,j=>{let y=310+j*31+j*j*2;return path('M0 '+y+'h'+w+'M'+(rr()*w)+' '+y+'v'+(34+j*4),'none','#58263b88',3)+box(0,y+2,w,2,1,'#fbb27345')+many(7,()=>box(rr()*w,y+rr()*28,30+rr()*70,2,1,'#ffb77028'))})
+room+=group(`translate(${mid} 150) scale(${z} 1)`,box(-187,-150,374,257,14,'#582e49')+box(-178,-150,356,245,8,'#ef9990')+box(-166,-150,332,236,4,'url(#sky)')+many(38,()=>shine(rr()*302-151,rr()*172-134,rr()*4+1))+
+glow(94,-13,70)+path('M102 -42A33 33 0 1 0 121 8Q79 15 102 -42','#fff2b1')+many(15,j=>{let h=rr()*44+14;return box(j*22-165,86-h,22,h,1,'#3f3567')+box(j*22-158,92-h,6,7,0,j%3?cream:'#785695')})+box(-6,-150,12,240,0,'#cc7a83')+box(-166,-90,332,10,0,'#cc7a83')+box(-195,90,390,16,6,'#f2977e')+box(-195,91,390,5,2,'#ffd59b')+many(2,j=>group('scale('+(j?-1:1)+' 1)',path('M120 -150H221L236 111Q198 132 151 111L177 14Q118 -32 120 -150','#873e64')+path('M145 -150Q142 -47 185 14L167 115M204 -150L197 16L213 115','none','#b95772',13)+box(171,9,49,11,4,'#e99955'))))
+room+=group(`translate(${L} 310) scale(${u})`,box(-100,-129,347,145,22,'#744152')+box(-60,-123,294,127,17,'#e7aa85')+box(-75,-157,247,60,29,'#ffe0b5')+box(-69,-145,220,43,21,'#ffd0a4')+box(-63,-102,303,102,14,'url(#quilt)')+box(-60,-98,294,17,6,'#fc9e90')+many(6,j=>star(-8+j*44,-53+(j%2)*22,9,'#ffaf93'))+box(-60,-8,313,22,6,'#83414a')+box(-60,-9,313,7,3,'#b56355')+box(205,12,22,26,4,'#65364a')+group('translate(102 -150) rotate(-12)',star(0,0,45,'#ffbf57')+ellipse(-12,1,3,5,ink)+ellipse(12,1,3,5,ink)+path('M-4 6Q0 11 4 6','none',ink,2)))
+room+=group(`translate(${R} 309) scale(${u})`,box(-217,-117,285,144,9,'#683445')+box(-208,-110,259,120,7,'#ad5651')+many(2,j=>box(-200,-101+53*j,167,48,7,'#cd7257')+box(-200,-99+j*53,165,5,1,'#ea996a')+ellipse(-116,-76+j*53,10,8,'#773946')+ellipse(-116,-79+j*53,8,7,'#ffb55d'))+box(-231,-135,280,25,7,'#773742')+box(-231,-134,280,11,4,'#f0a66f')+group('translate(-30 -183) scale(.92)',plant)+box(-148,-219,10,81,4,'#ffb767')+ellipse(-143,-139,38,7,'#ed9357')+glow(-143,-211,159)+path('M-186 -257H-100L-78 -188Q-143 -173 -208 -188Z','#ffba59','#ffa374',4)+ellipse(-143,-188,64,8,'#fff3b8')+star(-143,-221,14,cream))
+room+=many(2,j=>{let a=j*mid;return path(`M${a} 36q${mid/2} 135 ${mid} 0`,'none','#392a4b',3)+many(Math.max(4,Math.round(mid/67)),k=>{let t=(k+.5)/Math.max(4,Math.round(mid/67)),x=a+t*mid,y=36+270*t*(1-t);return box(x-3,y,6,12,3,ink)+glow(x,y+13,30)+ellipse(x,y+13,6,8,'#ffcf74')+ellipse(x,y+12,4,5,'#fffaca')})})
+const rx=Math.min(w*.53,760),ry=269
+room+=ellipse(mid,579,rx+7,ry+9,'#43283e99')+ellipse(mid,566,rx,ry,'#315470')+ellipse(mid,562,rx-2,ry,'#ebac69')+ellipse(mid,562,rx-10,ry-8,'#294564')+ellipse(mid,562,rx-18,ry-15,'url(#mat)')+ellipse(mid,562,rx-18,ry-15,'url(#knit)')+
+`<ellipse cx="${mid}" cy="562" rx="${rx-29}" ry="246" fill="none" stroke="#fdd899" stroke-width="3" stroke-dasharray="8 8" opacity=".7"/>`+
+many(30,j=>{let a=j*Math.PI/15;return (j%3?shine:star)(mid+Math.cos(a)*(rx-44),562+Math.sin(a)*231,j%3?6:9,'#ffdead88')})+
+group(`translate(${L} 650) scale(${u})`,book(-120,74,236,45,'#873e54')+book(-106,31,202,43,'#42808b')+book(-91,-11,199,43,'#d38b55')+group('translate(16 -88) scale(1.57)',plant))+
+group(`translate(${R} 700) scale(${u})`,path('M-10 20Q-196 -71 -126 40T-213 89','none','#ef7791',5)+group('translate(-49 32) scale(1.9)',spool)+group('translate(-106 66) rotate(-22)',ellipse(0,3,34,22,'#9b4a47')+ellipse(0,0,34,21,'#ffaa64')+ellipse(0,0,28,16,'#e18052')+ellipse(-8,0,4,4,ink)+ellipse(8,0,4,4,ink)))+
+many(52,()=>ellipse(rr()*w,200+rr()*640,1.6,1.6,'#ffe4a980'))
+document.getElementById('room').innerHTML=svg('0 0 '+w+' 900',room).replace('<svg ','<svg preserveAspectRatio="none" ')
+}
+
+const $=id=>document.getElementById(id),put=(id,html)=>{if($(id)._value!==html){$(id)._value=html;$(id).innerHTML=html}}
+const read=(key,d)=>{try{return JSON.parse(localStorage[key])??d}catch{return d}},save=(key,d)=>{try{localStorage[key]=JSON.stringify(d)}catch{}}
+let S=read('timi-v1',start()),me=0,mode='local',sound=read('timi-music',true),screen='',notice,audio,route=0,timer=0
+let code='',peer=null,link=null,connected=false,waiting=false,statusText='',generation=0,guestKey='',lastCode=''
+const player=i=>i?'Rose':'Sky'
+const goals=['Feed Timi 3 seeds','Finish both forts','Catch the fallen stars','Light both moons','A sky of your own']
+const tips=['Tap a golden seed, then tap Timi.','Tap a flag to build or pull a piece loose.','Tap all five stars twinkling on the rug.','Each player taps their matching button.','Timi saved the last star for you.']
+function play(notes=[523,659]){
+ if(!sound)return
+ try{
+ audio??=new (window.AudioContext||window.webkitAudioContext)()
+ if(audio.state==='suspended')audio.resume()
+ notes.forEach((f,i)=>{const a=audio.createOscillator(),v=audio.createGain(),t=audio.currentTime+i*.095;a.type='sine';a.frequency.value=f;v.gain.setValueAtTime(.001,t);v.gain.exponentialRampToValueAtTime(.083,t+.018);v.gain.exponentialRampToValueAtTime(.0001,t+.32);a.connect(v);v.connect(audio.destination);a.start(t);a.stop(t+.34)})
+ }catch{}
+}
+function toast(msg){clearTimeout(notice);$('toast').textContent=msg;$('toast').style.display='block';notice=setTimeout(()=>$('toast').style.display='none',2600)}
+function sparkle(x,y,c='♥'){const el=document.createElement('span');el.className='pop';el.style.left=x;el.style.top=y;el.textContent=c;$('field').append(el);setTimeout(()=>el.remove(),1400)}
+const at=([x,y])=>`left:${x}%;top:${y}%`
+const item=(xy,name,n,title,art,style='')=>`<button aria-label="${title}" class="obj ${name}" style="${at(xy)};${style}" data-do="${name.split(" ")[0]}" data-n="${n}">${art}</button>`
+const inPlace=(p,i)=>p[0]===pads[i][0]&&p[1]===pads[i][1]
+function positionTimi(){
+ const t=$('timi'),zoom=S.zoom&&Date.now()-S.zoom[1]<2100
+ const [x,y]=S.ride!==-1?S.p[S.ride]:zoom?bases[S.zoom[0]]:[[50,45],[55,52],[46,46],[42,48],[50,44],[58,49],[49,53]][route]
+ t.classList.toggle('riding',S.ride!==-1||zoom)
+ t.style.left=x+'%';t.style.top=S.ride===-1?y+'%':'calc('+y+'% - '+t.offsetHeight*.24+'px)'
+}
+function draw(){
+ let n=S.stage,available=S.items.length-S.fed
+ let count=[Math.min(3,S.fed)+'/3',(S.fort[0]+S.fort[1])+'/6',S.stars.length+'/5',S.p.filter(inPlace).length+'/2','✓'][n]
+ put('quest',icon(['seed','fort','star','star','heart'][n])+`<div><small>${['The midnight snack','Pillow architects','Starlight scramble','A little teamwork','Adventure complete'][n]}</small><strong>${goals[n]}</strong></div><em>${count}</em>`)
+ put('sound',icon(sound?'sound':'mute'));put('duo',icon('duo')+(connected?'2 / 2':mode==='host'?'Room':'Co-op'));put('bag',icon('seed')+available)
+ let obj=bases.map((p,j)=>item(p,'fort',j,player(j)+' fort',fort(j,S.fort[j]))).join('')
+ if(n<=1) obj+=drops.map((p,j)=>S.items.includes(j)?'':item(p,'seed',j,'Pick up seed '+(j+1),icon('seed'))).join('')
+ if(n===2)obj+=lights.map((p,j)=>S.stars.includes(j)?'':item(p,'light',j,'Catch star '+(j+1),icon('star'))).join('')
+ if(n>=3)obj+=pads.map((p,j)=>item(p,'pad '+(j?'b ':'')+(inPlace(S.p[j],j)?'lit':''),j,player(j)+' moon',player(j))).join('')
+ if(n===4)obj+=many(16,j=>`<span class="obj" style="${at([6+j*5.8,25+5*Math.sin(j*.8)])};width:5vmin;animation:glow ${1.5+j%3}s infinite;pointer-events:none">${icon('star')}</span>`)
+ put('objects',obj);positionTimi()
+ S.p.forEach(([x,y,a],i)=>{
+ const h=$('p'+i);put(h.id,avatar(a,i));h.classList.toggle('on',i===me)
+ h.dataset.label=i===me?'You':player(i);h.style.left=x+'%';h.style.top=S.ride===i?'calc('+y+'% - '+$('timi').offsetHeight*.53+'px)':y+'%'
+ })
+ const bar=`<button data-do="switch" id="switch">${avatar(S.p[me][2],me)}${mode==='local'?'Switch':player(me)}</button>`+[['dress','shirt','Outfits'],['petmenu','paw','Timi'],['buildmenu','fort','Build'],['journal','book','Journal']].map(([a,b,c])=>`<button data-do="${a}">${icon(b)}${c}</button>`).join('')
+ if(document.querySelector('footer').innerHTML!==bar)document.querySelector('footer').innerHTML=bar
+}
+function after(prev,pet){
+ draw()
+ if(S.action)toast(S.action)
+ if(S.pet>pet){sparkle($('timi').style.left,$('timi').style.top);play([659,784,1047])}
+ if(prev!==S.stage){
+   play([523,659,784,1047]);if(S.stage===4){closePanel();panel('journal')}
+   else setTimeout(()=>toast(tips[S.stage]),2700)
+ }
+ if(screen&&screen!=='duo'&&screen!=='journal')panel(screen)
+}
+function dispatch(a,i=me){
+ if(mode==='guest'){if(connected)link.send({a});else toast('Waiting for the host.');return}
+ let prev=S.stage,pet=S.pet
+ if(!act(S,i,a))return
+ save('timi-v1',S);if(connected)link.send({state:S})
+ after(prev,pet)
+}
+const action=(a,title,n='',primary=false,disabled=false)=>`<button class="action ${primary?'primary':''}" data-do="${a}" data-n="${n}" ${disabled?'disabled':''}>${title}</button>`
+function closePanel(){screen='';$('overlay').hidden=true}
+function panel(which){
+ screen=which;let title='',b='',n=S.stage
+ if(which==='dress'){
+ title=player(me)+'&#8217;s wardrobe'
+ b=`<div class="tiles">${outfits.map((v,j)=>j===6&&!(S.story||n===4)?'':`<button class="tile ${S.p[me][2]===j?'selected':''}" data-do="wear" data-n="${j}">${avatar(j,me)}${v}</button>`).join('')}</div>`+(!(S.story||n===4)?'<small>Light both moons to unlock Star keeper.</small>':'')+(mode==='local'?action('swap','Dress '+player(1-me)):'')
+ }else if(which==='petmenu'){
+ title='Timi';let amt=S.items.length-S.fed
+ b=`<div class="badge">${icon('paw')}</div><small>${amt} seeds in your pouch · ${S.fed>=3?'Best friends':S.fed+' of 3 treats'}</small>`+
+ action('feed',amt?'Feed a seed':'Find a golden seed first','',true,!amt)+action('pet','Pet Timi')+
+ action('ride',S.fed<3?'Ride · feed 3 seeds first':S.ride===me?'Hop off':S.ride!==-1?'Already riding':'Ride Timi','',false,S.fed<3||S.ride===1-me)+
+ (S.fed>=3&&S.fort[1-me]?action('zoom','Send Timi into '+player(1-me)+' fort',1-me):'')
+ }else if(which==='buildmenu'){
+ title='The two forts';b='<small>Build together or pull a piece loose. You can always put it back.</small>'+many(2,j=>`<div class="row"><div style="width:38%">${fort(j,S.fort[j])}${player(j)} · ${S.fort[j]}/3</div><div style="flex:1">${action('build',['Lay the base','Add walls','Raise the roof','Complete'][S.fort[j]],j,true,S.fort[j]===3)}${action('prank','Take a piece',j,false,S.fort[j]===0)}</div></div>`)
+ }else if(which==='duo'){
+ title=connected?'Together on the rug':'Two-player room'
+ b=roomContent()
+ }else{
+ title=n===4?'A sky of your own':'The secret bedroom'
+ b=n===4?`<div class="badge">${avatar(6,me)}</div><p>Timi puts one last star in your pocket. Now you know where he goes at midnight.</p><small>Star keeper unlocked for both players.</small>`+action('dress','Try it on','',true)+(mode!=='guest'?action('replay','Play another night'):''):`<p>You shrank to the size of a button. Timi is enormous, hungry and very much awake.</p><div id="legend">${goals.slice(0,4).map((g,j)=>`<div style="opacity:${n<j?.68:1}">${j<n?'✓':j===n?'★':'○'} &nbsp;${g}</div>`).join('')}</div><p>${tips[n]}</p><small>Tap the rug to walk. ${mode==='local'?'Switch takes turns on one phone. Co-op connects two phones.':'You play '+player(me)+'.'}</small>`+action('close','Back to the rug','',true)
+ }
+ document.querySelector('article').innerHTML=`<button aria-label="Close" class="close" data-do="close">×</button><h2 id="heading">${title}</h2>${b}`
+ $('overlay').hidden=false
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePanel();if(e.key==='Enter'&&e.target.id==='entry')join()})
+document.addEventListener('click',e=>{
+ if(e.target===$('overlay'))return closePanel()
+ const el=e.target.closest('button');if(!el)return
+ let type=el.dataset.do,k=Number(el.dataset.n)
+ if(type==='sound'){sound=!sound;save('timi-music',sound);draw();play();return}
+ play(type==='prank'?[392,261]:[523,659])
+ if(type==='close')return closePanel()
+ if(type==='switch'||type==='swap'){
+  if(mode!=='local')return panel('dress')
+  me=1-me;draw();if(type==='swap')panel('dress');else toast('Playing as '+player(me));return
+ }
+ if(['duo','journal','petmenu','dress','buildmenu'].includes(type))return panel(type)
+ if(type==='host')return connectRoom()
+ if(type==='join')return join()
+ if(type==='leave'){leave();closePanel();return}
+ if(type==='copy')return share()
+ if(type==='fort'){type=S.fort[k]<3?'build':'buildmenu';if(type==='buildmenu')return panel(type)}
+ if(type==='replay'){if(!confirm('Rebuild both forts and play again? Your outfits stay unlocked.'))return;type='again'}
+ if(type==='wear')type='dress'
+ if(type==='pad'&&me!==k){if(mode==='local'){me=k;draw()}else return toast('That moon belongs to '+player(k)+'.')}
+ closePanel();dispatch({type,n:k})
+})
+$('timi').dataset.do='petmenu'
+$('field').addEventListener('click',e=>{
+ if(e.target.closest('button'))return
+ const r=$('field').getBoundingClientRect()
+ dispatch({type:'walk',x:100*(e.clientX-r.left)/r.width,y:100*(e.clientY-r.top)/r.height})
+})
+
+
+
+const alphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
+const randomCode=(len=8)=>Array.from(crypto.getRandomValues(new Uint8Array(len)),b=>alphabet[b%32]).join('')
+const clean=c=>String(c).trim().toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8)
+let invite=clean(location.hash.slice(1)),seat=read('timi-seat','')||randomCode(24)
+save('timi-seat',seat)
+const prefix='secret-timi-v1-'
+function roomContent(){
+ let b=`<p>${statusText||'One of you opens a room. The other joins with its code.'}</p>`
+ if(mode==='local'&&!waiting){
+ b+=action('host','Create room','',true)+`<small>Or enter the host&#8217;s code</small><input type="text" id="entry" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" aria-label="Room code" placeholder="8 characters" maxlength="9" value="${invite||lastCode}">`+action('join','Join room')+'<small>Keep both phones online. Host progress saves in this browser.</small>'
+ }else{
+ if(mode==='host'&&code&&!waiting)b+=`<div class="code">${code}</div>`+action('copy','Copy invite link','',true)+'<small>Keep this tab open. Your partner can rejoin with the same code in this browser.</small>'
+ if(mode==='guest'&&connected)b+='<small>Playing as Rose. Your own solo save is unchanged.</small>'
+ b+=action('leave',waiting?'Cancel':mode==='host'?'Close room':'Leave room')
+ }
+ return b
+}
+async function share(){
+ const url=location.href.split('#')[0]+'#'+code
+ try{await navigator.clipboard.writeText(url);statusText='Invite link copied.';panel('duo')}catch{prompt('Copy your room link',url)}
+}
+function leave(msg=''){
+ const old=mode;generation++;clearTimeout(timer);waiting=connected=false;mode='local';guestKey='';statusText=msg
+ const prev=peer;peer=null;link=null;prev?.destroy()
+ if(old==='guest')S=read('timi-v1',start())
+ me=0;draw();if(screen==='duo')panel('duo')
+}
+function join(){
+ const v=clean($('entry').value);if(v.length!==8){statusText='Enter all 8 characters.';panel('duo');$('entry').value=v;return}
+ invite=lastCode=v;connectRoom(v)
+}
+async function loadPeer(){
+ if(window.Peer)return
+ await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)})
+ if(!window.Peer)throw Error('offline')
+}
+function valid(s){
+ const range=(x,a,b)=>Number.isInteger(x)&&x>=a&&x<=b
+ const list=(l,k)=>Array.isArray(l)&&l.length<=k&&l.every(v=>range(v,0,k-1))
+ return s&&Array.isArray(s.p)&&s.p.length===2&&s.p.every(p=>Array.isArray(p)&&p.length===3&&range(p[0],0,100)&&range(p[1],0,100)&&range(p[2],0,6))&&Array.isArray(s.fort)&&s.fort.length===2&&s.fort.every(f=>range(f,0,3))&&list(s.items,6)&&list(s.stars,5)&&range(s.fed,0,6)&&range(s.ride,-1,1)&&range(s.stage,0,4)&&typeof s.action==='string'&&s.action.length<150&&(!s.zoom||Array.isArray(s.zoom)&&range(s.zoom[0],0,1)&&Number.isFinite(s.zoom[1]))
+}
+function connectedUI(){
+ clearTimeout(timer);waiting=false;connected=true;statusText='You are '+player(me)+'. Your partner is '+player(1-me)+'.'
+ closePanel();draw();toast(statusText);play([523,659,784])
+}
+async function connectRoom(target){
+ if(waiting||mode!=='local')return; const id=++generation,host=!target
+ function fail(msg){if(generation!==id)return;leave(msg);panel('duo')}
+ waiting=true;statusText=host?'Opening a room…':'Looking for the host…';panel('duo')
+ timer=setTimeout(()=>fail('No connection yet. Check the code and try with both phones on Wi-Fi.'),20000)
+ try{
+ await loadPeer();if(generation!==id)return
+ code=target||randomCode()
+ const signal=prefix+code
+ const p=peer=host?new Peer(signal,{debug:0}):new Peer({debug:0})
+ p.on('error',e=>{
+ if(id!==generation)return
+ if(e.type==='peer-unavailable')return fail('Room not found. Check the code and keep the host tab open.')
+ if(e.type==='unavailable-id')return fail('This code is busy. Create another room.')
+ if(connected&&link?.open)return
+ if(mode==='host'&&!waiting&&e.type==='webrtc')return toast('Could not connect. Try the same Wi-Fi.')
+ fail('Connection failed. Try again on Wi-Fi or switch players on one phone.')
+ })
+ p.on('disconnected',()=>{if(id===generation&&p&&!p.destroyed)setTimeout(()=>{if(id===generation&&p.disconnected&&!p.destroyed)p.reconnect()},1500)})
+ p.on('connection',c=>{
+ if(!host||generation!==id){c.close();return}
+ c.on('open',()=>{
+ const key=c.metadata?.seat
+ if(generation!==id||typeof key!=='string'||!/^[A-Z2-9]{24}$/.test(key)||guestKey&&key!==guestKey){
+ c.send({full:true});setTimeout(()=>c.close(),500);return
+ }
+ const old=link;link=c;guestKey=key;old?.close()
+ connectedUI();c.send({state:S})
+ })
+ c.on('data',d=>{
+ if(generation!==id||link!==c||!connected||!d?.a||typeof d.a.type!=='string'||d.a.type==='again')return
+ dispatch(d.a,1)
+ })
+ const lost=()=>{if(generation!==id||link!==c)return;link=null;connected=false;statusText='Rose disconnected. Rejoin using the same invite.';draw();toast(statusText);if(screen==='duo')panel('duo')}
+ c.on('close',lost);c.on('error',lost)
+ })
+ p.on('open',()=>{
+ if(generation!==id)return
+ if(host){
+ clearTimeout(timer);waiting=false;mode='host';me=0;statusText='Share the room with your partner.';draw();panel('duo');return
+ }
+ const c=link=p.connect(signal,{reliable:true,metadata:{seat}})
+ c.on('data',d=>{
+ if(id!==generation||link!==c)return
+ if(d?.full)return fail('That room has two players already.')
+ if(!valid(d?.state))return
+ const before=S;S=d.state
+ if(!connected){mode='guest';me=1;connectedUI()}else after(before.stage,before.pet)
+ })
+ c.on('close',()=>fail('Room closed. You can rejoin if the host is still here.'))
+ c.on('error',()=>fail('Lost connection to the host. Try joining again.'))
+ })
+ }catch{fail('Could not reach the co-op service. Check your internet connection and retry.')}
+}
+function tick(){
+ if(document.hidden)return
+ route=Math.floor(Date.now()/5200)%7;positionTimi()
+}
+function resize(){bedroom();draw()}
+window.addEventListener('resize',resize)
+document.addEventListener('visibilitychange',()=>{
+ if(!document.hidden){tick();if(peer?.disconnected&&!peer.destroyed)peer.reconnect()}
+})
+$('timi').innerHTML=hamster()
+resize();setInterval(tick,550)
+if(invite.length===8){statusText='You found an invitation. Join as Rose?';panel('duo')}
+else if(S.stage===0&&!S.items.length)toast(tips[0])
+
+
+
+</script></body></html>
