@@ -95,7 +95,7 @@ const talk={
 0:[[0,'Sky','Why does the floor smell like hay?'],[3.5,'Rose','Wait. Is that our hamster wheel?'],[6.5,'Sky','Something just moved in the castle.'],[9.5,'Rose','TIMI?!'],[11,'Timi','Sniff… sniff…'],[13.3,'Sky','He knows us! Think he could carry us both?']],
 3:[[0,'Rose','Hold on to my waist.'],[2.5,'Sky','Timi! Over the edge!']],
 6:[[0,'Rose','It is twelve floors down, Timi.'],[2.6,'Sky','Next stop, Châtelet. By hamster.']],
-9:[[0,'Rose','He tore the wings!'],[1.9,'Sky','The Métro entrance! Hold on!'],[3.5,'Rose','So much for flying to Châtelet.']],
+9:[[0,'Rose','He came back! The wings!'],[1.9,'Sky','The Métro entrance! Hold on!'],[3.5,'Rose','So much for flying to Châtelet.']],
 11:[[0,'Madame Lune','My cat Mistral slipped through that arch. I can hear his bell.'],[1,'Rose','We can bring him back. How big is he?'],[2,'Madame Lune','Oh, quite small. About the size of your train.']],
 14:[[0,'Madame Lune','Mistral! Sit. We do not chase the passengers.'],[1,'Madame Lune','Here. This brass key opens the old drain to Châtelet.'],[2,'Sky','Why is there a tentacle wrapped around the gate?'],[3,'Rose','Turn the key. We are nearly there.']],
 16:[[0,'Rose','Châtelet! We made it!'],[2,'Madame Lune','Three cheers for the smallest passengers in Paris!'],[4.6,'Sky','Is that the station bell? It sounds like our alarm…']],
@@ -120,7 +120,7 @@ function enter(s,l){
  if(l===8||l===10||l===12||l===13||l===15)s.car=[0,5,Math.PI,0]
  if(l===8||l===15)s.hp=6
  if(l===13)s.hp=4
- if(l===15)s.foes=[[3,0,-6,16,0,0]]
+ if(l===15)s.foes=[[3,0,-6,36,0,0]]
  if(l===10||l===12||l===13||l===15)s.seed=0
  if(old===l)s.tries++; if(l===0)s.p=initial().p
 }
@@ -149,6 +149,7 @@ function actionSim(s,i,a){
  else inform(s,'Move close to the sparkling pieces.')
  }else if(dialogue(s.l)){
  if(a.page!==s.page)return
+ if(s.l===14&&s.page===3){if(!s.go){s.go=1;s.t=0}return}
  if(++s.page===talk[s.l].length)enter(s,s.l+1)
  }else if(s.l===12&&s.progress>=36&&Math.abs(s.car[0]-3)<1.6){enter(s,13)}
  }
@@ -175,7 +176,7 @@ function battle(s,dt,a,b){
  s.cool=Math.max(0,s.cool-dt);s.timer-=dt
  if(l===8){
  let f=s.foes[0]
- if(!f){f=[0,0,-7,14,0,0];s.foes=[f]}
+ if(!f){f=[0,0,-7,32,0,0];s.foes=[f]}
  const cycle=s.t%5
  if(cycle<2.8){f[1]=Math.sin(s.t*1.6)*5;f[2]=-7+Math.sin(s.t)*1.3;f[5]=p[0]}
  else if(cycle<3.6){f[1]=mix(f[1],f[5],dt*8);f[2]=-6}
@@ -226,10 +227,12 @@ function battle(s,dt,a,b){
  s.foes=s.foes.filter(o=>o[3]>0&&(o[2]<9||o[0]===0))
  if(l===15&&!s.foes.some(o=>o[0]===3))enter(s,16)
 }
+const pawprints=[[-4,8],[3.6,17],[-2,27],[3,36]]
 const barriers=[[-3,12],[3,21],[0,30],[-4,39],[3,48],[-2,56],[1,65],[4.5,74],[-3,83]]
 function sim(s,dt,u,v,duet){
  const l=s.l,p=s.car;s.t+=dt;s.ttl-=dt;s.flash-=dt;s.shield=Math.max(0,s.shield-dt)
  s.dust=s.dust.filter(o=>(o[2]-=dt)>0)
+ if(l===14&&s.go&&s.t>2.3){enter(s,15);return}
  if(cut[l]){if(s.t>cut[l])enter(s,l+1);return}
  if(gather(l)){
  s.p.forEach((m,i)=>{
@@ -247,15 +250,15 @@ function sim(s,dt,u,v,duet){
  if(l===4){
  const old=[...p];movePawn(p,u,dt,v.fire||u.fire?9:6.7);limit(p,-8.5,8.5,-10,10)
  for(let rect of [[-8.5,-2,-6.8,-2],[3,8.5,1,7],[3,8.5,-9,-5.3]]){
- if(p[0]>=rect[0]&&p[0]<=rect[1]&&p[1]>rect[2]&&p[1]<rect[3]){p[0]=old[0];p[1]=old[1]}
+ if(p[0]>=rect[0]&&p[0]<=rect[1]&&p[1]>rect[2]&&p[1]<rect[3]){if(old[0]<=rect[0]||old[0]>=rect[1])p[0]=old[0];else p[1]=old[1]}
  }
  if(p[1]<-9&&Math.abs(p[0])<2.4)enter(s,5)
  }
  if(l===7){
  const next=beacons[s.way],off=angle(Math.atan2(next[0]-p[0],next[1]-p[1])-p[2])
  if(Math.abs(u.x)>.08){p[2]-=u.x*dt*1.95;s.timer=2.3}
- else if((s.timer-=dt)<=0)p[2]+=clamp(off,-1.2*dt,1.2*dt)
- const speed=clamp(10-u.z*7+(u.fire||v.fire?7:0),2,23);p[3]=mix(p[3],speed,dt*2.7)
+ else if((s.timer-=dt)<=0)p[2]+=clamp(off,-1.7*dt,1.7*dt)
+ const speed=clamp(6.5-u.z*4+(u.fire||v.fire?7:0),2,23);p[3]=mix(p[3],speed,dt*2.7)
  p[0]+=Math.sin(p[2])*dt*p[3];p[1]+=Math.cos(p[2])*dt*p[3]
  limit(p,-78,239,-101,144)
  if(s.t>10&&s.timer>0&&dist(next,p)>180)s.timer=0
@@ -267,7 +270,13 @@ function sim(s,dt,u,v,duet){
  p[0]=clamp(p[0]+u.x*dt*9,-5.8,5.8);p[2]=Math.PI-u.x*.45
  p[3]=run?7+(u.fire||v.fire||u.z<-.4?4:0):Math.max(v.fire||u.fire?1:0,-u.z)*6.8
  s.progress+=dt*p[3]
- if(!run){s.progress=Math.min(36,s.progress);if(s.progress>=36&&Math.abs(p[0]-3)<1.6)enter(s,13)}
+ if(!run){
+ const [x,z]=pawprints[s.way];s.progress=Math.min(z,s.progress)
+ if(s.progress>=z&&Math.abs(p[0]-x)<1.62){
+ if(++s.way===pawprints.length){enter(s,13);return}
+ pulseFx(s,x,5,0);inform(s,['','A paw print!','Tufts of ginger fur!','His little bell!'][s.way])
+ }
+ }
  else{
  if(s.progress>=90){enter(s,14);return}
  for(let j=0;j<barriers.length;j++){
@@ -683,16 +692,17 @@ function renderGame(dt){
  if(cover){
  x=0;z=-.35;yaw=.125;sniff=.54;joy=.45
  pos=[[-1.632,.071,1.94,.26,0,0,0],[1.592,.071,1.842,-.29,0,.33+.17*Math.sin(q*4),0]]
- if(portrait)drawCam(Math.sin(q*.279)*.47,3.051,8.35,0,1.36,.63,.499)
+ if(portrait)drawCam(Math.sin(q*.279)*.22,3.051,8.35,0,1.36,.63,.654)
  else drawCam(2.2+Math.sin(q*.26)*.51,3.582,8.611,1.51,1.48,.448)
  }else if(l===0){
  const up=ease((t-1.189)/2.2),turn=ease((t-5)/1.27),emerge=ease((t-5.8)/4.565),pan=ease((t-4)/4.54),close=ease((t-9.17)/2.44),pull=ease((t-13.56)/2.44)
- z=mix(-5.628,.357,emerge);y=.083+.866*(1-ease((emerge-.25)*2));m=emerge>0&&emerge<1?1:0;sniff=ease(t-10)*(1-ease(t-12.5));joy=ease(t-12.56)
+ z=mix(-6.601,.357,emerge);y=.083+.866*(1-ease((emerge-.25)*2));m=emerge>0&&emerge<1?1:0;sniff=ease(t-10)*(1-ease(t-12.5));joy=ease(t-12.56)
  pos=pos.map((a,i)=>[(i?1:-1)*1.01,.08+.286*(1-up)+.37*Math.sin(Math.PI*clamp((t-8.834)*2,0,1)),3.016,(i?-1:1)*(1.57*up+1.24*turn),0,turn*(1-ease(t-11.56)),1.57*(1-up)])
  if(t>8.6&&t<10.68)for(let k of [-1,1]){let o=reusable('shock',()=>box(crew,ink('!','#fd9941'),0,0,0,.427,.68,.131));o.position.set(k,2.184+.092*Math.cos(q*16),3.02)}
- drawCam(-.7+4.6*pan-1.4*close-2.5*pull,1.041+10.3*pan-8.67*close+11*pull,7.47+3.46*pan-4.1*close+5.312*pull,0,.665+pan*.69-close*.182-pull*.59,3-3.89*pan+3.05*close-2.14*pull,.81)
+ drawCam(-.7+4.6*pan-1.4*close-2.5*pull,1.829+9.512*pan-8.67*close+11*pull,7.47+3.46*pan-4.1*close+5.312*pull,0,.665+pan*.69-close*.182-pull*.59,3-3.89*pan+3.05*close-2.14*pull,.81)
  }else if(gather(l)){
- drawCam(0,14.4,12.79,0,.49,.263,1.04)
+ const follow=clamp((.88-camera.aspect)*1.3,0,.59),cx=s.p[me][0]*follow,cz=s.p[me][1]*follow
+ drawCam(cx,14.4,12.79+cz,cx,.49,.263+cz,.704)
  items.forEach((g,j)=>{g.visible=!(s.pick&1<<j);g.m.rotation.y=q*1.8;g.m.position.y=.6+.096*Math.sin(3*q+j)
  if(g.visible)markers.push([g.position.x,1.669,g.position.z,loot[l][j][2]])})
  joy=full(s)?1:.15;yaw=Math.sin(q*.7)*.38
@@ -710,18 +720,30 @@ function renderGame(dt){
  drawCam(x-Math.sin(b)*d,y+4.463+(l===6?3.619*(1-f):0),z-Math.cos(b)*d,x+Math.sin(b)*3.29,y+.354,z+Math.cos(b)*3.29)
  if(l===7){roll=clamp(angle(ride.rotation.y-a),-.47,.47);const o=beacons[s.way];markers.push([o[0],17,o[1],Math.round(dist(c,o)*10)+' m'])}
  }else if(l===9){
- let f=ease(t/5);x=0;y=13-12.876*f;z=0;roll=t*3.38;tilt=t*1.7;scale=.666
- for(let k of [-1,1])for(let j=0;j<5;j++){let o=sparkle(k*(1.9+t*1.378)+j*.371,14-t+j*.84,Math.sin(j)*t,snow,.36);o.scale.x=1.377;o.rotation.z=t*k}
+ let f=ease((t-.817)/4.18);x=0;y=13-12.498*f;z=0;roll=Math.max(0,t-.667)*3.38;tilt=Math.max(0,t-.667)*1.7;scale=.666
+ const swoop=reusable('talons',()=>beast(0));swoop.anim(t,0);swoop.position.set(0,14.325+Math.abs(t-.628)*2,(t-.628)*10)
+ wing=t<.71
+ let stairs=reusable('stairs',()=>{let p=group(crew);box(p,coal,0,.399,0,4,.161,4.003);for(let i=0;i<5;i++)box(p,'#867988',0,.46+.132*i,1.71-i*.59,3.65,.094,.515)
+ for(let k of [-1,1])box(p,'#259682',k*1.9,1.45,-1.944,.119,2.896,.146)
+ box(p,ink('METRO','#a72c47'),0,2.664,-1.94,4,1,.161);return p})
+ if(t>.71)for(let k of [-1,1])for(let j=0;j<5;j++){let o=sparkle(k*(1.9+t*1.378)+j*.371,14-t+j*.84,Math.sin(j)*t,snow,.36);o.scale.x=1.377;o.rotation.z=t*k}
  drawCam(5*Math.sin(t),y+5.229,6.777,y*.014,y+.415,z,.79)
  }else if(fight(l)||l===12||l===13){
  x=c[0];z=c[1];yaw=c[2];m=c[3]>0?1:0;scale=l===8?.597:.689
  y=l===8?12:.091
  const high=l===13
  drawCam(x*.268,y+(high?15.6:14.5),high?15.153:11.52,x*.213,y+.41,high?2.176:-.418,.908)
- if(l===12)markers.push([3,3.4,5+s.progress-36,'Mistral'])
+ if(l===12){
+ const [xx,dst]=pawprints[s.way],zz=5+s.progress-dst
+ markers.push([xx,2.411,zz,['Paw print','Ginger fur','Bell','Mistral'][s.way]])
+ let o=reusable('print',()=>{let g=group(crew);ring(g,glow,0,0,0,1.26).rotation.x=1.57;egg(g,glow,0,0,.3,.522,.065,.411);for(let k=-1;k<=1;k++)egg(g,glow,.48*k,0,-.415+.16*Math.abs(k),.153,.093,.239);return g})
+ o.position.set(xx,.29,zz)
+ }
  }else if(dialogue(l)){
  scale=.769;x=-1.027;z=2.081;yaw=-2.816
- drawCam(5.329,4.454,8.926,.146,1.856,.36,.83)
+ let f=l===14&&s.go?ease(s.t/2.3):0
+ drawCam(5.329*(1-f),4.454-f*1.564,8.926-f*11.547,.146,1.856,.36-f*7,.83)
+ if(f>0){z-=5.77*f;m=1}
  }else if(l===16){
  joy=1;scale=.845;z=1.14;y=.173+Math.abs(Math.sin(t*5))*.46
  pos=pos.map((a,i)=>[(i?1:-1)*1.95,.114+.487*Math.abs(Math.sin(t*5+i)),1.817,0,0,.99,0])
@@ -735,17 +757,18 @@ function renderGame(dt){
  else drawCam(4.339+pan*1.402,5.177-pan*.985,7.156-11.85*pan,5.777,2.027+pan*1.736,2.9-pan*9.371,.816)
  }
  for(let [i,o] of ringList.entries())o.visible=l===7&&i>=s.way
- if(stream){stream.position.z=s.progress%8;gate.visible=l===14;gateKey.visible=l===14&&s.page>=1;gateKey.position.set(.56,2.279+.198*Math.sin(q*3),-.69);gateKey.rotation.y=q*1.86}
+ if(stream){stream.position.z=s.progress%8;gate.visible=l===14;gate.position.y=s.go?ease(s.t/1.26)*6:0;gateKey.visible=l===14&&s.page>=1&&!s.go;gateKey.position.set(.56,2.279+.198*Math.sin(q*3),-.69);gateKey.rotation.y=q*1.86}
  if(lady){
  lady.visible=dialogue(l)||l===16||l===13&&s.progress>67
  lady.position.set(l===16?3.73:1.167,.076,l===13?s.progress-89:l===16?-.92:-1.45);lady.scale.setScalar(2.365);lady.pose(q,0,l===16||l===14?.672:0)
- cat.visible=l>=12&&l<=14||l===16;cat.anim(q,0);cat.scale.setScalar(l===13?2.674:1.951)
+ cat.visible=(l===12&&s.way>=2||l>12&&l<=14)||l===16;cat.anim(q,0);cat.scale.setScalar(l===13?2.674:1.951)
  cat.position.set(l===12?3:l===13?x*.7:l===16?-3.729:-2.461,.097,l===12?5+s.progress-36:l===13?8+clamp(3+s.progress-8*t,0,3):l===16?-1:-1.87);cat.rotation.y=l===13?3.14:0
  }
  if(l===13)for(let [cx,cz] of barriers){let dz=z+s.progress-cz;if(dz< -26||dz>14)continue;let o=reusable('crate',()=>{let g=group(crew);box(g,wood,0,.883,0,2.94,1.76,1.638);for(let k of [-1,1])box(g,glow,0,.903,.851,2.67,.121,.092).rotation.z=k*.489;return g});o.position.set(cx,0,dz)}
+ ride.visible=cover||l!==0||t>5.8
  ride.position.lerp(V(x,y,z),blend);ride.rotation.order='YXZ';ride.rotation.set(tilt,ride.rotation.y+angle(yaw-ride.rotation.y)*blend,roll,'YXZ')
  ride.scale.setScalar(scale);ride.animate(q,m,sniff,joy,l>=2&&l<17,wing)
- shadows[0].visible=y<1;shadows[0].position.set(x,.087,z);shadows[0].scale.set(1.539*scale,.011,2.016*scale)
+ shadows[0].visible=y<1&&ride.visible;shadows[0].position.set(x,.087,z);shadows[0].scale.set(1.539*scale,.011,2.016*scale)
  if(joy>.6)for(let j=0;j<3;j++)heart(x+.93*(j-1),y+2.626+((q+j*.441)%1.392),z+.884)
  people.forEach((o,i)=>{
  let [px,py,pz,a,m,up,lay]=pos[i]
@@ -767,6 +790,7 @@ function renderGame(dt){
  renderer.render(scene,camera)
 }
 
+let practice=false
 let mode='local',waiting=false,connected=false,code='',generation=0,screen='',timer,link,guestKey='',me=0,statusText='',S=initial(),playing=false,inv=location.hash.slice(1).toUpperCase(),checkpoint=0,roomStart=0
 let input=control(),other=control(),otherAt=0,stickId=null,held=false,keys=new Set(),toastTimer,stickX=0,stickZ=0,lastText='',savedLook=0,audio,onSound=false
 function read(k,d){try{return localStorage.getItem('pc3-'+k)??d}catch{return d}}
@@ -787,7 +811,9 @@ function panel(name){
  if(waiting||mode!=='local')html+=(code?'<div id="invite">'+code+'</div>':'')+'<p>'+statusText+'</p>'+(mode==='host'?button('copy','Copy invite link','primary'):'')+button('leave',playing?'Leave room':'Cancel','ghost')
  else html+='<p>Sky creates the room and steers Timi. Rose joins and shoots stars. Keep both tabs open.</p>'+choice(true)+'<input id="entry" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="10-character code" aria-label="Room code">'+button('join','Join as Rose')+(statusText?'<p>'+statusText+'</p>':'')+backBtn
  }else if(name==='solo'){
- html='<h2>Solo adventure</h2><p>Steer with the stick or arrow keys. Hold the action button or Space to shoot in a fight.</p>'+choice(false)+backBtn
+ html='<h2>Solo adventure</h2><p>Steer with the stick or arrow keys. Hold the action button or Space to shoot in a fight.</p>'+choice(false)+button('chapters','Try a chapter','ghost')+backBtn
+ }else if(name==='chapters'){
+ html='<h2>Try a chapter</h2><p>Solo practice leaves your story save untouched.</p>'+[0,4,5,6,8,10,11,13,15,16].map(i=>button('scene'+i,locations[i])).join('')+button('solo','Back','ghost')
  }else if(name==='menu'||name==='look'){
  html='<div class="eyebrow">'+(playing?(mode==='local'?'Solo':code):'Paris after dark')+'</div><h2>'+(playing?locations[S.l]:'Choose a jacket')+'</h2><p>'+(me?'Rose':'Sky')+' · Jacket colour</p><div class="row">'+palette.map((c,i)=>`<button class="swatch" aria-label="${['Teal','Rose','Lilac','Apricot','Blue','Lime'][i]}" style="background:${c}" data-op="look${i}">${S.looks[me]===i?'&#10003;':''}</button>`).join('')+'</div>'
  html+=button('sound',onSound?'Sound on':'Sound off','ghost')+button('back',playing?'Resume':'Done','primary')
@@ -801,7 +827,7 @@ function panel(name){
 function closePanel(){screen='';$('modal').hidden=true;draw()}
 function draw(){$('cover').hidden=playing;$('hud').hidden=!playing}
 function leave(message=''){
- generation++;relay?.end();relay=null;clearTimeout(timer);mode='local';link=null;waiting=connected=playing=false;guestKey=code='';me=0;S=initial();S.looks[0]=+read('look0',0);statusText=message;inv='';clearInput();closePanel()
+ generation++;relay?.end();relay=null;clearTimeout(timer);mode='local';link=null;waiting=connected=playing=false;guestKey=code='';me=0;practice=false;S=initial();S.looks[0]=+read('look0',0);statusText=message;inv='';clearInput();closePanel()
  if(location.hash)history.replaceState(null,'',location.pathname+location.search)
 }
 function connectedUI(){
@@ -816,7 +842,7 @@ function remoteInput(d){
 }
 function after(old){
  if(old!==S.l){
- if(mode!=='guest')save(mode==='host'?'duo':'solo',S.l)
+ if(mode!=='guest'&&!practice)save(mode==='host'?'duo':'solo',S.l)
  clearInput();ding([392,523,659]);if(screen==='end'&&S.l!==18)closePanel()
  }
 }
@@ -827,7 +853,8 @@ function sendAction(kind,n=0){
  const a={type:'act',kind,n,l:S.l,page:S.page}
  if(me)link?.send({a});else dispatch(a,0)
 }
-function start(l,duo){
+function start(l,duo,rehearse=false){
+ practice=rehearse;
  S=initial();S.looks[0]=+read('look0',0);S.looks[1]=+read('look1',1)
  if(l)enter(S,l)
  if(duo){openRelay('');return}
@@ -842,8 +869,9 @@ function resumeAudio(){try{audio??=new (window.AudioContext||window.webkitAudioC
 document.addEventListener('click',async e=>{
  const op=e.target.closest('[data-op]')?.dataset.op;if(!op)return
  if(onSound)resumeAudio()
- if(['duo','solo','menu','look'].includes(op)){panel(op);return}
+ if(['chapters','duo','solo','menu','look'].includes(op)){panel(op);return}
  if(op==='back')closePanel()
+ if(/^scene[0-9]+$/.test(op))start(+op.slice(5),false,true)
  if(op==='new'||op==='resume')start(op==='new'?0:checkpoint,false)
  if(op==='host'||op==='resumeDuo')start(op==='host'?0:checkpoint,true)
  if(op==='join'){
@@ -852,7 +880,7 @@ document.addEventListener('click',async e=>{
  openRelay(a)
  }
  if(op==='copy'){
- try{await navigator.clipboard.writeText(location.origin+location.pathname+'?v=4#'+code);toast('Invite copied')}catch{toast('Share the 10 characters above.')}
+ try{await navigator.clipboard.writeText(location.origin+location.pathname+'?v=5#'+code);toast('Invite copied')}catch{toast('Share the 10 characters above.')}
  }
  if(op==='leave'){if(relay)relay.quit();else leave()}
  if(op==='again'&&mode!=='guest'){S=initial();S.looks[0]=+read('look0',0);closePanel();after(18)}
@@ -1052,25 +1080,25 @@ function hud(){
  }
  if(l===4){sub='Ride through the open sliding door.';act='Boost'}
  if(l===7){sub=beacons[s.way][2]+' · '+(s.way+1)+'/3 · Release to follow the route.';act='Boost'}
- if(l===12){sub=s.progress>=36?'Go right, towards the bell!':'Follow the bell up the tracks.';act='Run'}
+ if(l===12){sub=(s.way+1)+'/4 · '+(s.progress>=pawprints[s.way][1]?'Steer '+(s.car[0]<pawprints[s.way][0]?'right':'left')+' to the clue.':'Follow the paw prints to Mistral.');act='Run'}
  if(l===13){sub='Hold Dash and dodge the crates.';act='Dash'}
  if(f){
  act=mode==='host'?'':'Shoot'
  sub=(mode==='host'?'Dodge with the stick. Rose shoots.':me?'Hold Shoot. Use the stick to aim.':'Dodge and hold Shoot for star shots.')
- status=l===10?s.score+' pests cleared':l===15?'Keeper · '+(s.foes[0]?.[3]??16)+'/16':'Eagle · '+(s.foes[0]?.[3]??14)+'/14'
+ status=l===10?s.score+' pests cleared':l===15?'Keeper · '+(s.foes[0]?.[3]??36)+'/36':'Eagle · '+(s.foes[0]?.[3]??32)+'/32'
  }
  if(l===13)status=Math.max(0,Math.ceil(90-s.progress))+' m left'
  if(status)status='&#9829; '.repeat(s.hp)+' &nbsp; '+status
  if(chat||movie){
  const a=talk[l].filter(o=>o[0]<=(chat?s.page:s.t)).pop()||talk[l][0]
- line=(chat?button('use',s.page===talk[l].length-1?l===14?'Unlock':'Find him':'Next','primary'):'')+'<strong>'+a[1]+'</strong>'+a[2]
+ line=(chat&&!(l===14&&s.go)?button('use',s.page===talk[l].length-1?l===14?'Unlock':'Find him':'Next','primary'):'')+'<strong>'+a[1]+'</strong>'+a[2]
  }
  const txt=[l,line,sub,status,act,me,mode].join()
  if(txt!==oldText){
  oldText=txt;$('task').innerHTML='<b>'+locations[l]+'</b>'+sub
  $('act').hidden=!act;$('act').textContent=act;$('status').hidden=!status;$('status').innerHTML=status
  $('speech').innerHTML=line
- $('role').textContent=mode==='local'?'Solo':(me?'Rose':'Sky')+' · '+(get?'On foot':me?f?'Stars':'Passenger':'Pilot')
+ $('role').textContent=mode==='local'?practice?'Practice':'Solo':(me?'Rose':'Sky')+' · '+(get?'On foot':me?f?'Stars':'Passenger':'Pilot')
  }
  $('shade').style.opacity=clamp(s.flash*2.7,0,1)
  if(s.ttl>0&&lastFx!==s.hint){lastFx=s.hint;toast(s.hint);ding([587,784])}
@@ -1081,7 +1109,7 @@ function hud(){
  markers.forEach(([x,y,z,n],i)=>{
  let el=m.children[i]||m.appendChild(document.createElement('div')),v=V(x,y,z).project(camera)
  el.hidden=v.z>1||v.z< -1
- el.textContent=n;el.style.left=clamp((v.x+1)*innerWidth/2,43,innerWidth-43)+'px';el.style.top=clamp((1-v.y)*innerHeight/2,86,innerHeight-42)+'px'
+ el.textContent=(v.x<-.95?'‹ ':'')+n+(v.x>.95?' ›':'');el.style.left=clamp((v.x+1)*innerWidth/2,43,innerWidth-43)+'px';el.style.top=clamp((1-v.y)*innerHeight/2,86,innerHeight-42)+'px'
  })
 }
 function resize(){
@@ -1090,7 +1118,7 @@ function resize(){
 window.addEventListener('resize',resize)
 let prev=0,lastSend=0,lastStick='',lastHUD=0
 function frame(now){
- const dt=prev?clamp((now-prev)/1000,0,.098):.016;prev=now
+ const dt=prev?clamp((now-prev)/1000,0,.18):.016;prev=now
  if(!screen||mode!=='local')clock+=dt
  if(playing){
  sample()
