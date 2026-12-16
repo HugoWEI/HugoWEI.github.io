@@ -118,6 +118,8 @@ footer{bottom:4px;padding:3px}footer button{flex-direction:row;width:auto;paddin
 
 body:has(#journey:not([hidden])) :is(#world,#room,header,footer,#quest){visibility:hidden}
 #journey{isolation:isolate}
+
+.srOnly{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap} .storytext .postbtn:focus-visible,.gear:focus-visible{outline:3px solid #fff;z-index:5}
 </style></head>
 <body>
 <div id="room"></div><main id="world"><div id="field"><button class="obj" id="timi" aria-label="Visit Timi"></button><div id="objects"></div><div class="obj player" id="p0"></div><div class="obj player" id="p1"></div></div></main>
@@ -521,7 +523,7 @@ function seaPuzzle(q){
 }
 function clockPuzzle(q){
  const {live}=litPath(q)
- return `<h2>Bring back the tick</h2><div class="rule">Join the gold spark at the top left to the bell at the bottom right. Tap your tiles to turn them.</div>
+ return `<h2>Bring back the tick</h2><div class="rule">Join the gold spark at the top left to the bell at the bottom right. Tap your tiles to turn them clockwise.</div>
  <div class="clockboard"><div class="inlet">${stamp(0)}</div>${q.tiles.map((m,n)=>{
  const i=(n+Math.floor(n/4))%2,lit=live.includes(n)
  const pipes=[[32,0],[64,32],[32,64],[0,32]].map(([x,y],j)=>m&(1<<j)?`M32 32L${x} ${y}`:'').join(' ')
@@ -556,10 +558,10 @@ function postDraw(){
  put('launch',stamp(8)+`<div><small>The Midnight Post</small>${!q?'Follow Timi':q.phase===4?'Read Timi&#8217;s letter':'Resume chapter '+(q.c+1)}</div>`)
  if(!active)return
  const connectedLabel=connected?'2 / 2':mode==='local'?'Co-op':'Room'
- const top=`<div class="pnav">${postBtn('home','Bedroom',0,'thin')}${postBtn('logbook',stamp(8)+countBits(q.finds)+'/4',0,'thin')}${postBtn('duo',icon('duo')+connectedLabel,0,'thin')}</div>`
+ const top=`<div class="pnav">${postBtn('home','Bedroom',0,'thin')}${postBtn('logbook',stamp(8)+'<span class="srOnly">Postbag </span>'+countBits(q.finds)+'/4',0,'thin')}${postBtn('duo',icon('duo')+connectedLabel,0,'thin')}</div>`
  const art=`<div class="panorama"><div class="kicker">${practice?'PRACTICE':'THE MIDNIGHT POST'} &nbsp; / &nbsp; ${q.c+1} OF 4</div><h1>${chapters[q.c]}</h1>${postcard(q)}<div class="progress">${chapters.map((name,j)=>`<i class="${j===q.c?'now':q.badges&(1<<j)?'earned':''}">${stamp([3,9,10,11][j])}</i>`).join('')}</div></div>`
  const body=`<div class="storytext">${dialogue(q)}</div>`
- const foot=`<div class="tools">${postBtn('switch',avatar(S.p[me][2],me)+(mode==='local'?'Switch':player(me)),0,'thin')}${postBtn('dress',icon('shirt')+'Outfits',0,'thin')}${postBtn('hint',icon('book')+'Hint',0,'thin')}${postBtn('sound',icon(sound?'sound':'mute'),0,'thin')}</div>`
+ const foot=`<div class="tools">${postBtn('switch',avatar(S.p[me][2],me)+(mode==='local'?'Switch':player(me)),0,'thin')}${postBtn('dress',icon('shirt')+'Outfits',0,'thin')}${postBtn('hint',icon('book')+'Hint',0,'thin')}${postBtn('sound',icon(sound?'sound':'mute')+'<span class="srOnly">Toggle sound</span>',0,'thin')}</div>`
  const key=[q.c,q.phase,q.run].join('-')
  if(scene.dataset.page!==key){scene.dataset.page=key;scene.scrollTop=0}
  put('journey',`<div class="postwrap c${q.c} ${q.phase===1?'puzzling':''}">${top}<div class="spread">${art}${body}</div>${foot}</div>`)
@@ -863,7 +865,7 @@ function roomContent(){
  return b
 }
 async function share(){
- const url=location.href.split('#')[0]+'#'+code
+ const inviteURL=new URL(location.href);inviteURL.searchParams.set('v','3');inviteURL.hash=code;const url=inviteURL.href
  try{await navigator.clipboard.writeText(url);statusText='Invite link copied.';panel('duo')}catch{prompt('Copy your room link',url)}
 }
 function leave(msg=''){
