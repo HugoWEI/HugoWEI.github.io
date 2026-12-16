@@ -64,12 +64,66 @@ header{top:6px;left:3%;right:3%}.brand{font-size:20px}.brand svg{display:none}.p
 footer{bottom:4px;padding:3px}footer button{flex-direction:row;width:auto;padding:5px 10px;height:40px;font-size:.8rem}footer svg,#switch svg{width:25px;height:25px}#timi{min-width:0;width:27dvh}.player{width:12dvh}.fort{width:22dvh}.player:before{font-size:10px;top:-10px}.seed,.light{width:37px;height:37px}#toast{bottom:60px;font-size:.8rem}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-.direct{margin:auto;min-height:44px;text-decoration:underline;font-size:.92rem;color:#315660}#entry{letter-spacing:1px}#entry::placeholder{font-size:.92rem;text-transform:none}.code{letter-spacing:2px;overflow-wrap:anywhere}#duo{white-space:nowrap}</style></head>
+.direct{margin:auto;min-height:44px;text-decoration:underline;font-size:.92rem;color:#315660}#entry{letter-spacing:1px}#entry::placeholder{font-size:.92rem;text-transform:none}.code{letter-spacing:2px;overflow-wrap:anywhere}#duo{white-space:nowrap}#launch{position:absolute;z-index:199;top:max(calc(env(safe-area-inset-top) + 56px),10%);left:50%;transform:translateX(-50%);white-space:nowrap;gap:12px;padding:8px 26px 8px 16px;border:2px solid #ffca7b;border-radius:20px;box-shadow:0 4px #732e45,0 8px 22px #26132966;background:linear-gradient(#c54b58,#922f4d);font:900 1.38rem Georgia;color:#fff4d5;text-align:left}
+#launch small{display:block;color:#ffdd97;letter-spacing:1.55px;font:800 .73rem system-ui;text-transform:uppercase}#launch svg{width:44px;height:44px;animation:hover 2.8s infinite}
+#launch[hidden],#journey[hidden]{display:none}
+#quest{top:max(calc(env(safe-area-inset-top) + 127px),calc(10% + 73px));padding:5px 11px;font-size:.88rem}#quest small{display:none}#quest strong{font-size:.92rem}#quest svg{width:23px;height:23px}#quest em{font-size:.83rem;padding:3px 7px}
+#journey{position:fixed;inset:0;z-index:220;overflow:auto;background:#20182e;color:#ffe9c4;text-align:center;overscroll-behavior:contain}
+#toast{z-index:240}
+.postwrap{min-height:100%;display:flex;flex-direction:column;align-items:center;gap:14px;justify-content:space-between;padding:max(12px,env(safe-area-inset-top)) 16px max(14px,env(safe-area-inset-bottom));background:radial-gradient(ellipse at 30% 20%,#843e49,#421f38 50%,#231a32 92%)}
+.postwrap.c1{background:radial-gradient(ellipse at 30% 20%,#28778a,#1c3e60 50%,#151f40 92%)}.postwrap.c2{background:radial-gradient(ellipse at 30% 20%,#925236,#5f2e43 50%,#231931 92%)}.postwrap.c3{background:radial-gradient(ellipse at 30% 20%,#5f427a,#282651 50%,#191633 92%)}
+.pnav,.tools,.rudder,.votes,.progress,.prize,.dots{display:flex;align-items:center;justify-content:center;gap:9px}
+.pnav,.tools{width:min(100%,980px);justify-content:space-between}
+.tools{max-width:455px;justify-content:center;flex-wrap:wrap}
+.postbtn{background:#603651;color:#ffedc6;border-radius:13px;border:1.5px solid #ffc78999;gap:6px;min-height:44px;padding:9px 14px;box-shadow:0 3px #1f1633a8;font-size:.98rem;font-weight:800}
+.postbtn.gold{background:linear-gradient(#ffe69e,#ffb463);border:2px solid #ffe4a0;box-shadow:0 4px #ad5541;color:#422037;font-size:1.05rem;width:100%;padding:12px 10px}
+.postbtn.thin{background:#21153365;border-color:#f6cb9b55}.postbtn svg{width:26px;height:26px}
+.tools .postbtn,.pnav .postbtn{padding:7px 12px;font-size:.9rem}.tools .postbtn:first-child svg{width:26px;height:34px}
+.spread{width:min(100%,1050px);display:grid;grid-template-columns:1.08fr 1fr;align-items:center;gap:clamp(22px,6vw,80px)}
+.panorama{min-width:0}.kicker{color:#ffc57c;letter-spacing:2px;font:800 .78rem system-ui}
+.panorama h1{font:900 clamp(2rem,4vw,3.8rem)/1.04 Georgia;letter-spacing:-.03em;margin:12px auto 28px;text-shadow:0 3px #321932}
+.postcard{position:relative;overflow:hidden;border:3px solid #e6a761;border-radius:24px;box-shadow:0 7px #2b1539,0 12px 35px #0e072e66;aspect-ratio:480/218;background:#2c2240}
+.twinkle{position:absolute;transform:translate(-50%,-50%);width:46px;height:46px;animation:glow 1.7s infinite;filter:drop-shadow(0 0 6px #ffa72b)}
+.progress{margin:27px auto 0;gap:27px}.progress i{width:42px;height:42px;opacity:.5;padding:6px;background:#1a152d66;border:2px solid #fac38355;border-radius:50%}.progress i.earned,.progress i.now{opacity:1;border-color:#ffbf67}.progress i.now{background:#a14d50;box-shadow:0 0 0 4px #ffbd6155}
+.storytext{margin:auto;width:100%;max-width:460px;display:grid;justify-items:center;gap:15px;min-width:0}
+.storytext h2{margin:0;font:900 clamp(1.7rem,3vw,2.4rem)/1.08 Georgia;color:#fff4d8}
+.storytext p{margin:0;font:500 1.16rem/1.53 Georgia;color:#fff1d2}
+.clue,.letter{background:#ffedc6;color:#4f2439;font:700 1.08rem/1.4 Georgia;padding:14px 18px;border-radius:13px;box-shadow:0 4px #ab5948;width:100%}.letter{text-align:left;font-weight:500;line-height:1.55}
+.rule{font-size:.99rem;line-height:1.43}.tally{font-weight:700;font-size:.91rem;color:#ffdca1}
+.prize{color:#ffdc94}.prize svg{width:52px;height:66px}
+.rose{color:#ffb1b8}.sky{color:#8fe5fa}.dots i{width:11px;height:11px;border:1px solid #e9bb86;border-radius:50%}.dots i.hit{background:#ffd878}
+.shelf{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%;padding:6px 0;border-bottom:7px solid #b5694d}
+.spine{flex-direction:column;min-width:0;padding:8px 0 5px;color:#ffebc1;font-size:.86rem;background:#744152;border-block:3px double #ffc277}
+.spine:nth-child(3n+2){background:#285665}.spine:nth-child(3n+3){background:#3f3567}.spine svg{width:42px;height:42px}
+.ocean,.clockboard,.skymap{display:grid;position:relative;width:min(100%,40dvh,352px);aspect-ratio:1;grid-template-columns:repeat(6,1fr);border:3px solid #e9a363;border-radius:17px;background:#266a87;box-shadow:0 5px #1d1738;min-width:244px}
+.ocean>div{display:grid;place-items:center;position:relative;border:1px solid #b2fff333;border-radius:8px;background:#2c8095}
+.ocean>div:nth-child(3n+2){background:#30738f}.ocean svg{position:absolute;height:86%;width:86%}.ocean>div.danger{background:#aa4568;border:3px dashed #ffbfbd}.ocean .ship svg{animation:hover 2s infinite;filter:drop-shadow(0 0 4px #ffe593)}
+.rudder{width:100%;gap:7px}.oar{flex:1;padding:7px 3px;flex-direction:column;gap:0;font-size:.88rem}.oar.sky,.gear.sky{background:#256485}.oar.rose,.gear.rose{background:#9e405e}.oar{color:#fff3dc}
+.clockboard{grid-template-columns:repeat(4,1fr);background:#2c192e;border:5px solid #c47f51;width:min(82%,45dvh,345px);min-width:216px}
+.gear{position:relative;border-radius:9px;box-shadow:inset 0 0 0 2px #38203780}.gear svg{position:absolute;inset:0}.inlet,.outlet{position:absolute;top:3%;left:-14%;width:14%}.outlet{top:auto;left:auto;right:-15%;bottom:4%}
+.skymap{display:block;background:radial-gradient(#473767,#141735);width:min(94%,46dvh,358px);border-color:#907896}
+.skyball{position:absolute;transform:translate(-50%,-50%);width:18%;aspect-ratio:1}.here{filter:drop-shadow(0 0 8px gold)}.near{animation:glow 2.5s infinite}
+.votes{width:100%}.votes .postbtn{width:50%;min-height:70px}
+.flight{animation:fly 3s ease-in-out infinite}.rock{animation:rock 3.2s ease-in-out infinite;transform-origin:225px 180px}
+@keyframes fly{50%{transform:translate(-12px,-7px)}}@keyframes rock{50%{transform:translateY(-4px) rotate(2deg)}}
+@media(max-width:760px) and (orientation:portrait){
+.spread{display:flex;flex-direction:column;gap:20px;max-width:470px}.panorama{width:100%}.panorama h1{font-size:clamp(1.72rem,7.2vw,2.25rem);margin:7px 0 13px}.progress{display:none}.puzzling .postcard,.puzzling .panorama h1{display:none}.puzzling .spread{gap:9px}.puzzling .storytext{gap:10px}.storytext p{font-size:1.05rem;line-height:1.39}.storytext{gap:12px}.storytext h2{font-size:1.55rem}
+.postwrap{padding-inline:13px;gap:13px}.tools,.pnav{gap:5px}.tools .postbtn,.pnav .postbtn{padding:5px 8px;font-size:.84rem;gap:3px}.tools .postbtn svg{width:21px}.rule{font-size:.92rem}.postcard{max-width:410px;margin:auto}.puzzling .clockboard{width:min(78%,42dvh)}.shelf{gap:6px}.spine{font-size:.78rem}
+}
+@media(max-height:550px){
+#launch{top:6px;transform:translateX(-65%);padding:5px 10px;font-size:1rem}#launch small{display:none}#launch svg{width:26px;height:26px}#quest{top:55px;transform:translateX(-60%)}.panorama h1{font-size:1.55rem;margin:6px auto}.progress{display:none}.storytext p{font-size:1rem}.spread{grid-template-columns:1fr 1.25fr;gap:16px}.storytext{gap:8px}.storytext h2{font-size:1.48rem}.postwrap{gap:9px}.spine{font-size:.72rem}.rule{font-size:.88rem}
+}
+@media(max-width:355px){.postwrap{padding-inline:8px}.tools .postbtn{padding-inline:5px}.spine svg{width:32px;height:32px}}
+
+
+body:has(#journey:not([hidden])) :is(#world,#room,header,footer,#quest){visibility:hidden}
+#journey{isolation:isolate}
+</style></head>
 <body>
 <div id="room"></div><main id="world"><div id="field"><button class="obj" id="timi" aria-label="Visit Timi"></button><div id="objects"></div><div class="obj player" id="p0"></div><div class="obj player" id="p1"></div></div></main>
 <header><button class="brand" data-do="journal"><span><small>The Secret</small>Life of <b>Timi</b></span></button><div class="row"><button id="bag" aria-label="Seed pouch" class="pill counter" data-do="petmenu"></button><button class="pill" data-do="sound" id="sound" aria-label="Toggle sound"></button><button id="duo" class="pill" data-do="duo"></button></div></header>
 <button id="quest" data-do="journal"></button>
-<footer></footer><div id="toast" role="status"></div>
+<button id="launch" data-do="depart"></button><section id="journey" hidden></section><footer></footer><div id="toast" role="status"></div>
 <div id="overlay" hidden><article role="dialog" aria-modal="true" aria-labelledby="heading"></article></div>
 <script>
 const drops=[[12,39],[39,71],[85,40],[61,82],[20,83],[71,64]]
@@ -79,7 +133,8 @@ function start(){
   return {p:[[36,61,0],[64,61,1]],fort:[0,0],items:[],fed:0,stars:[],stage:0,ride:-1,pet:0,story:0,action:"",last:[],by:0}
 }
 function move(s,i,x,y){s.p[i][0]=x;s.p[i][1]=y}
-function act(s,i,a){
+function act(s,i,a,solo=false){
+  if(a.type==='depart'||s.post?.active&&a.type!=='dress')return postAct(s,i,a,solo)
   const k=a.n,t=a.type,p=s.p[i],f=s.fort,other=1-i
   const idx=(length)=>Number.isInteger(k)&&k>=0&&k<length
   const go=([x,y])=>move(s,i,x,y)
@@ -90,7 +145,7 @@ function act(s,i,a){
       move(s,i,Math.min(94,Math.max(6,Math.round(a.x))),Math.min(86,Math.max(36,Math.round(a.y))))
       break
     case 'dress':
-      if(!idx(s.stage===4||s.story?7:6))return
+      if(!idx(11)||!hasLook(s,k))return
       p[2]=k;break
     case 'seed':
       if(!idx(6)||s.items.includes(k))return
@@ -178,9 +233,9 @@ path('M37 39Q32 25 19 29Q8 36 20 44Q31 51 37 39','#faab9e','#251423',2)+
 path('M24 32L27 36M19 36L22 39','none','#bd7481',1.8)))+
 path('M-14 3Q-9 12 0 3Q9 12 14 3M0 -4V3','none','#100d17',3)+
 path('M-7 -7Q-8 -11 0 -11Q11 -11 6 -6L1 -2Q-1 0 -7 -7','#ffad9f')+ellipse(-2,-9,2,1,'#ffe2cb')+'</g>')}
-const outfits=['Sky scout','Cherry beret','Matcha frog','Night cat','Honey bear','Plum mage','Star keeper']
+const outfits=['Sky scout','Cherry beret','Matcha frog','Night cat','Honey bear','Plum mage','Star keeper','Night courier','Sea captain','Clocksmith','Dawn pilot']
 function avatar(n,i){
-const color=['#49bad2','#f25570','#89c769','#635979','#e99330','#9857cb','#28387f'][n],hair=i?'#512c38':'#302036',skin='#ffca99'
+const color=['#49bad2','#f25570','#89c769','#635979','#e99330','#9857cb','#28387f','#c73755','#204c70','#8d543c','#7f5696'][n],hair=i?'#512c38':'#302036',skin='#ffca99'
 return svg('-54 -67 108 136',ellipse(0,57,37,8,'#321a4455')+
 (i?box(-34,-21,68,60,15,hair):'')+
 many(2,j=>group('scale('+(j?-1:1)+' 1)',box(4,31,14,23,5,ink)+box(4,48,20,10,4,'#5b3648')+box(4,51,19,4,2,cream)+ellipse(23,30,7,8,skin)))+
@@ -192,6 +247,7 @@ many(2,j=>group('scale('+(j?-1:1)+' 1)',ellipse(13,1,3.8,5.6,ink)+ellipse(12,-1,
 (n===3?path('M-34 -25L-29 -53L-10 -36H10L29 -53L34 -25Z',color,ink,3):'')+
 ([2,4].includes(n)?many(2,j=>ellipse(j?21:-21,-39,11,11,color)+ellipse(j?21:-21,-39,6,6,n===2?ink:peach)):'')+
 (n===5||n===6?path('M-39 -25Q-24 -29 -11 -56Q-4 -69 23 -56L12 -49L33 -24Z',color,ink,3):n===1?path('M-38 -19Q-54 -38 -10 -47L-9 -53H-2L0 -47Q36 -46 40 -27Q43 -14 28 -18Z',color,ink,3):path('M-35 -19Q-36 -43 0 -44Q36 -43 35 -19',color,ink,3))+
+(n===7?box(-34,-47,68,24,8,'#ce3956')+box(-39,-30,78,10,4,ink)+star(0,-38,7):n===8?box(-37,-45,74,21,9,cream)+box(-35,-29,70,7,3,ink)+star(0,-36,8,'#215973'):n===9?box(-23,-58,46,36,6,'#72403b')+box(-39,-35,78,10,3,'#ec9c49')+many(2,j=>ellipse(j?11:-11,-35,10,10,'#ffc672')+ellipse(j?11:-11,-35,7,7,'#41606f')):n===10?many(2,j=>group('scale('+(j?-1:1)+' 1)',path('M25 -20L51 -47L47 -30L53 -33L38 -13Z',cream,ink,2)))+star(0,-41,10):'')+
 box(-37,-26,74,10,5,n===1?'#bd344f':color)+path('M-31 -24H12','none','#ffffff60',3)+star(19,-23,7,n===6?'#ffee61':cream))}
 
 function fort(i,n){
@@ -230,9 +286,311 @@ many(52,()=>ellipse(rr()*w,200+rr()*640,1.6,1.6,'#ffe4a980'))
 document.getElementById('room').innerHTML=svg('0 0 '+w+' 900',room).replace('<svg ','<svg preserveAspectRatio="none" ')
 }
 
+// The Midnight Post. Shared chapter state lives inside the existing host save.
+const chapters=['The shelf after hours','The porcelain sea','The clock that ate a minute','The last constellation']
+const riddles=[
+ ['Candle','I grow shorter as I work and leave a pool of wax behind.','Wax drips onto the desk.'],
+ ['Key','I have teeth but no mouth. Turn me and the wall opens.','A tiny lock clicks.'],
+ ['Moon','Sometimes a silver coin, sometimes a clipped nail. I move the sea without a hand.','A small tide lifts the ink.'],
+ ['Feather','I once helped a bird fly. Now I help a mouse write.','A pen signs the ledger.'],
+ ['Pear','Two of me sound like two of anything.','Timi takes a very small bite.'],
+ ['Bell','I have a tongue and no mouth. The whole town hears me when I swing.','Somewhere a clock wakes up.'],
+ ['Compass','Turn me upside down, spin me around. My red finger still points home to the north.','The needle spins.'],
+ ['Teapot','I whistle through my nose. My belly holds a little lake.','The desk smells of jasmine.']
+]
+const waves=[7,9,16,19,21,26,28],letters=[24,14,11],moves=[-1,1,-6,6]
+const bubbles=[12,13,14,15,14,13]
+const nodes=[[13,72],[13,33],[50,9],[87,33],[87,72],[50,92],[50,51]]
+const threads=[[0,1],[1,2],[2,3],[3,4],[4,5],[5,0],[1,3],[1,6],[3,6],[0,6],[4,6]]
+// Euler trail starts on either odd star, a second diagonal link can strand the roof.
+const atNode=q=>q.trace.length?q.trace[q.trace.length-1]:q.reverse?4:0
+function usedEdges(q){
+ let left=q.reverse?4:0
+ return q.trace.map(right=>{const edge=threads.findIndex(([a,b])=>a===left&&b===right||b===left&&a===right);left=right;return edge})
+}
+const rotatePipe=m=>((m<<1)&15)|(m>>3)
+function litPath(q){
+ let tile=0,from=8,live=[],exit=false
+ while(!live.includes(tile)){
+ const line=q.tiles[tile];if(!(line&from))break
+ live.push(tile)
+ const to=line^from
+ if(tile===15&&to===2){exit=true;break}
+ if((to===2&&tile%4===3)||(to===8&&tile%4===0))break
+ tile+=({1:-4,2:1,4:4,8:-1})[to]
+ if(tile<0||tile>15)break
+ from=({1:4,2:8,4:1,8:2})[to]
+ }
+ return {live,exit}
+}
+function chapterSetup(q){
+ q.ready=0;q.phase=0;q.whisper=false;q.step=0;q.ship=q.reverse?35:30;q.cargo=0;q.sails=0;q.splashes=0
+ q.votes=[-1,-1];q.trace=[];q.rotations=0;q.hint=0
+ // Entrances W and E, exits E and W. Bits ordered N E S W.
+ const layouts=[[0,1,5,4,8,12,13,9,10,6,2,3,7,11,15],[0,4,8,12,13,9,5,1,2,6,10,14,15]]
+ const sol=Array.from({length:16},()=>Math.random()<.5?5:3)
+ const way=layouts[+q.reverse]
+ const bit=d=>({'-4':1,1:2,4:4,'-1':8})[d]
+ way.forEach((v,j)=>sol[v]=(j?bit(way[j-1]-v):8)|(j===way.length-1?2:bit(way[j+1]-v)))
+ q.tiles=sol.map(m=>{for(let j=1+Math.floor(Math.random()*3);j;j--)m=rotatePipe(m);return m})
+}
+function freshPost(old){
+ const q={c:0,run:(old?.run||0)+1,active:true,reverse:old?!old.reverse:false,order:[0,1,2,3,4,5,6,7],badges:old?.badges||0,finds:0,endings:old?.endings||0}
+ for(let i=7;i>0;i--){let j=Math.floor(Math.random()*(i+1));[q.order[i],q.order[j]]=[q.order[j],q.order[i]]}
+ chapterSetup(q);return q
+}
+const owns=(q,i)=>q.step%2===i
+const windAt=q=>bubbles[q.sails%bubbles.length]
+function postAct(s,i,a,solo){
+ let q=s.post,t=a.type,n=a.n,msg=''
+ const inRange=max=>Number.isInteger(n)&&n>=0&&n<max
+ const done=()=>{q.phase=2;q.ready=0;q.badges|=1<<q.c;msg='Postmark earned! A new outfit is waiting.'}
+ if(t==='depart'){
+ if(!q)q=s.post=freshPost()
+ q.active=true
+ }else if(!q||!q.active)return
+ else if(t==='home'){q.active=false}
+ else if(t==='rerun'&&q.phase===4&&i===0){s.post=freshPost(q)}
+ else if(a.ch!==q.c||a.phase!==q.phase||a.run!==q.run)return
+ else if(t==='souvenir'){
+ if(q.finds&(1<<q.c))return
+ q.finds|=1<<q.c;msg=['A stamp made of cheese!','A pearl from a soap bubble!','A minute hand the size of a whisker!','A silver sunflower seed!'][q.c]
+ }else if(t==='ready'&&(q.phase===0||q.phase===2)){
+ if(!solo&&(q.ready&(1<<i)))return
+ q.ready|=solo?3:1<<i
+ if(q.ready===3){
+ q.ready=0
+ if(q.phase===0)q.phase=1
+ else if(q.c===3)q.phase=3
+ else{q.c++;chapterSetup(q)}
+ }else msg='Waiting for '+player(1-i)+'…'
+ }else if(t==='vote'&&q.phase===3&&inRange(2)){
+ q.votes[i]=n
+ if(q.votes.every(x=>x!==-1)){q.phase=4;q.endings|=1<<(q.votes[0]+q.votes[1]);s.pet++}
+ else msg='One wish sealed. '+player(1-i)+' chooses next.'
+ }else if(q.phase!==1)return
+ else if(q.c===0){
+ if(a.step!==q.step)return
+ if(t==='whisper'&&(owns(q,i)||solo)){q.whisper=true;msg='Clue shared with '+player(1-q.step%2)+'.'}
+ else if(t==='book'&&inRange(8)&&(!owns(q,i)||solo)){
+ if(n!==q.order[q.step])msg='The book snaps shut. Try another.'
+ else{msg=riddles[n][2];q.whisper=false;q.step++;if(q.step===5)done()}
+ }else return
+ }else if(q.c===1){
+ if(t!=='row'||!inRange(4)||(!solo&&Math.floor(n/2)!==i))return
+ const dest=q.ship+moves[n]
+ if(dest<0||dest>35||n===0&&q.ship%6===0||n===1&&q.ship%6===5)msg='The rim blocks the way.'
+ else if(waves.includes(dest))msg='A whirlpool! Try another direction.'
+ else{
+ q.sails++
+ if(dest===windAt(q)){q.splashes++;q.ship=q.reverse?35:30;msg='Bubble burst! The letters are safe.'}
+ else{q.ship=dest
+ const mail=letters.indexOf(dest)
+ if(mail>=0&&!(q.cargo&(1<<mail))){q.cargo|=1<<mail;msg='A soggy piece of the address!'}
+ if(dest===(q.reverse?0:5)){if(q.cargo===7)done();else msg='Find the three scraps before docking.'}
+ }
+ }
+ }else if(q.c===2){
+ if(t!=='turn'||!inRange(16)||(!solo&&(n+Math.floor(n/4))%2!==i))return
+ q.tiles[n]=rotatePipe(q.tiles[n]);q.rotations++
+ if(litPath(q).exit)done()
+ }else if(q.c===3){
+ if(a.step!==q.trace.length)return
+ if(t==='back'&&q.trace.length){q.trace.pop()}
+ else if(t==='trace'&&inRange(7)&&(solo||q.trace.length%2===i)){
+ const last=atNode(q),edge=threads.findIndex(([u,v])=>u===last&&v===n||u===n&&v===last)
+ if(edge<0)msg='Follow a dotted line from the gold star.'
+ else if(usedEdges(q).includes(edge))msg='That thread is already lit.'
+ else{q.trace.push(n);if(q.trace.length===threads.length)done()}
+ }else return
+ }else return
+ s.action=msg;s.by=i;return true
+}
+function postValid(q){
+ if(q==null)return true
+ const num=(v,max)=>Number.isInteger(v)&&v>=0&&v<=max
+ const arr=(x,len,lim)=>Array.isArray(x)&&x.length===len&&x.every(v=>num(v,lim))
+ return typeof q.active==='boolean'&&typeof q.reverse==='boolean'&&Number.isSafeInteger(q.run)&&num(q.c,3)&&num(q.phase,4)&&num(q.ready,3)&&num(q.step,5)&&arr(q.order,8,7)&&num(q.ship,35)&&num(q.cargo,7)&&num(q.sails,1e8)&&num(q.splashes,1e8)&&num(q.rotations,1e8)&&num(q.finds,15)&&num(q.badges,15)&&num(q.endings,7)&&arr(q.tiles,16,15)&&q.tiles.every(x=>[3,5,6,9,10,12].includes(x))&&Array.isArray(q.trace)&&q.trace.length<=11&&q.trace.every(x=>num(x,6))&&Array.isArray(q.votes)&&q.votes.length===2&&q.votes.every(x=>[-1,0,1].includes(x))
+}
+const hasLook=(s,n)=>n<6||n===6&&(s.story||s.stage===4)||n>=7&&n<11&&!!(s.post?.badges&(1<<(n-7)))
+
+
+const postSVG=(s,x,y,w,h=w)=>s.replace('<svg ',`<svg x="${x}" y="${y}" width="${w}" height="${h}" style="width:${w}px;height:${h}px" `)
+const stamp=(n)=>{
+ const dark='#422338',a='#ffbd60',b='#fff2bf',r='#ef6472',t='#4bc9bf'
+ return svg('0 0 64 64',[
+ box(12,48,40,9,5,a)+box(21,24,22,28,5,b)+path('M33 3Q13 24 32 25Q48 23 33 3',a)+ellipse(32,19,4,7,'#fff'),
+ path('M17 49L40 26M17 49L22 54M24 42L30 48','none',a,8)+ellipse(44,20,15,15,a)+ellipse(44,20,7,7,dark),
+ path('M39 5A27 27 0 1 0 58 39Q22 45 39 5',b)+star(49,19,7),
+ path('M13 53Q10 19 53 5L49 25L36 31L46 32Q39 51 13 53',t)+path('M6 60L44 18','none',b,3),
+ path('M31 13Q21 13 21 24C21 31 7 32 11 47C15 62 47 62 52 47C56 34 41 30 41 23Q41 13 31 13','#bfd66c')+path('M31 18Q41 5 53 9Q48 20 31 18','#52b984')+path('M32 17L30 6','none',a,4),
+ ellipse(32,52,7,7,r)+ellipse(32,12,6,7,b)+path('M10 50Q17 44 17 30C17 3 47 3 47 30Q47 44 54 50Z',a)+box(8,47,48,6,3,b),
+ ellipse(32,32,28,28,a)+ellipse(32,32,23,23,dark)+path('M44 11L24 29L40 35Z',r)+path('M20 53L24 29L40 35Z',b),
+ path('M19 30L3 19L15 43M47 25Q66 16 57 37L43 44','none',t,6)+ellipse(31,35,22,18,t)+box(15,15,32,6,3,b)+ellipse(31,13,6,6,a)+star(30,34,8),
+ box(5,12,54,41,5,'#ffb972')+path('M6 15L32 36L58 15M6 51L26 32M58 51L38 32',b,'#b65e44',3)+ellipse(32,34,8,8,r)+star(32,34,4),
+ path('M3 32L61 32L48 51H16Z','#ffe4a8')+path('M14 32L33 8L52 32',b)+path('M33 8L33 32H52Z','#e1aa78')+path('M3 32L41 40L16 51Z','#d58e6b'),
+ many(4,j=>group('rotate('+45*j+' 32 32)',box(26,3,12,58,2,a)))+ellipse(32,32,22,22,a)+ellipse(32,32,14,14,dark)+ellipse(32,32,6,6,b),
+ star(32,30,24)+ellipse(25,30,2,4,dark)+ellipse(39,30,2,4,dark)+path('M29 36Q32 40 35 36','none',dark,2)
+ ][n])
+}
+function postcard(q){
+ const c=q.c,last=q.phase===4
+ const a='#ffbd68',b='#ffebb9',d='#36223f',r='#d85868'
+ const inks=['#352034','#174261','#412447','#161543'],golds=['#c57649','#63cec1','#c56849',last?'#ffc280':'#8c609c']
+ let art=`<defs><linearGradient id="postsky" x2="0" y2="1"><stop stop-color="${inks[c]}"/><stop offset="1" stop-color="${golds[c]}"/></linearGradient><radialGradient id="aura"><stop stop-color="#ffe390" stop-opacity=".85"/><stop offset="1" stop-color="#ff9952" stop-opacity="0"/></radialGradient></defs>`+box(0,0,480,218,0,'url(#postsky)')
+ const halo=(x,y,n)=>ellipse(x,y,n,n,'url(#aura)')
+ if(c===0){
+ art+=many(2,j=>group('translate(0 '+(j*81-25)+')',many(23,k=>{
+ const h=35+(k*13+j*19)%37
+ return group(`translate(${k*21} ${73-h})`,box(0,0,19,h,2,['#7b4151','#29535a','#ad5e49','#503751','#ac834c'][(k+j*3)%5])+box(2,5,15,2,1,a)+box(2,h-7,15,2,1,a)+ellipse(9,h*.4,3,4,'#ffe7a76b'))
+ })+box(0,73,480,10,2,'#432036')+box(0,73,480,3,1,'#da8566')))
+ art+=box(0,149,480,70,0,'#8f4950')+box(0,151,480,4,1,a)+box(0,198,480,8,1,'#67364a')+
+ group('translate(380 110) rotate(9)',box(-33,-105,8,163,3,'#e19660')+box(27,-105,8,163,3,'#e19660')+many(6,j=>box(-28,j*25-90,60,6,3,'#ffbd73')))+halo(96,74,108)+postSVG(stamp(0),47,61,97)+
+ group('translate(308 129)',path('M33 12Q112 46 95 5Q91 -8 80 4','none','#ffa5a1',5)+ellipse(0,16,36,35,'#684562')+ellipse(0,-21,44,35,'#745576')+many(2,i=>group('scale('+(i?-1:1)+' 1)',ellipse(33,-48,20,20,'#886788')+ellipse(33,-48,13,13,'#ed9390')+ellipse(15,-24,4,7,d)+ellipse(15,-22,13,14,'#ffc479')+ellipse(15,-22,11,12,'#805d72')+ellipse(15,-24,4,6,d)+ellipse(16,-26,1.8,2,'white')))+ellipse(0,-8,6,4,'#ff97a2')+box(-31,5,62,10,5,'#54c7ae')+postSVG(stamp(3),25,-28,66))
+ }else if(c===1){
+ art+=many(10,j=>box(j*53-12,0,50,115,8,'#b0e5df35'))+path('M44 120V34C44 -11 129 -10 129 36V53','none','#21405a',27)+path('M43 120V34C43 -11 128 -10 128 36V53','none','#a0d4e4',18)+box(113,44,30,14,4,'#c6ecdc')+path('M128 65Q109 91 128 91Q144 91 128 65','#78ebff')+
+ group('translate(384 39) rotate(12)',path('M24 16Q85 0 62 40Q54 53 23 50','none',cream,12)+box(-50,0,94,83,17,'#facdac')+ellipse(-3,0,47,10,cream)+ellipse(-3,1,39,7,'#623947')+star(-5,37,18,r))
+ art+=many(6,j=>path('M0 '+(97+j*22)+many(6,()=> 'q20 -14 40 0t40 0')+'V220H0Z',['#97ebd8','#359dad','#317c9f','#335780','#293b71','#192e55'][j]))+many(13,j=>ellipse(13+j*37,35+(j*29)%141,6+(j%3)*3,6+(j%3)*3,'#baffff39')+ellipse(11+j*37,31+(j*29)%141,3,2,'#f3ffffbb'))
+ art+=postSVG(stamp(8),318,99,44)+postSVG(stamp(8),66,134,48)
+ }else if(c===2){
+ art+=many(8,j=>group(`translate(${j*68} ${j%2?40:140}) rotate(${j*19})`,postSVG(stamp(10),-53,-53,106)))+box(0,0,480,218,0,'#32143683')
+ art+=ellipse(240,91,117,117,d)+ellipse(240,91,108,108,a)+ellipse(240,91,99,99,b)+ellipse(240,91,86,86,'#833945')+ellipse(240,91,83,83,cream)+many(12,j=>group('rotate('+j*30+' 240 91)',box(237,12,6,14,2,d)))+path('M196 56L240 91L251 19','none',d,7)+ellipse(240,91,11,11,r)+box(0,173,480,53,0,'#744051')+box(0,174,480,6,3,a)
+ }else{
+ art+=many(62,j=>shine((j*2417)%480,(j*71)%146,j%5+1))+halo(368,56,95)+ellipse(368,56,35,35,'#ffeba0')+many(18,j=>{let y=107+((j*31)%48);return box(j*28,y,28,100,2,'#362a5e')+many(3,k=>box(j*28+6+11*(k%2),y+9+12*(k>>1),6,7,1,j%3?b:'#594279'))})+
+ path('M0 164L240 119L480 164V220H0Z','#572f50')+many(4,j=>path(`M0 ${166+j*22}L240 ${122+j*22}L480 ${166+j*22}`,'none','#a45765',5))
+ if(last){
+ const which=q.votes[0]+q.votes[1]
+ art+=`<g class="flight">`+halo(318,66,74)+[path('M299 78Q284 36 318 9Q353 36 337 78Z',cream)+path('M307 77L318 100L329 77',a),path('M318 9L354 35L318 78L279 35Z','#f7837f')+path('M318 9V78L279 35Z',b)+path('M318 78Q297 89 335 101','none',cream,3),ellipse(318,40,35,36,r)+ellipse(318,40,18,36,'#ffb76d')+box(308,78,21,15,3,a)][which]+postSVG(stamp(11),298,21,40)+'</g>'
+ }
+ }
+ const shift=[163,210,212,190][c]
+ art+=`<g ${c===1?'class="rock"':''}>`+postSVG(hamster().replace(/<defs>[\s\S]*?<\/defs>/,''),shift-72,76,144,126)+
+ group(`translate(${shift} 86) rotate(-8)`,box(-39,-16,78,22,8,'#cb3e59')+box(-43,1,86,9,5,'#7c2d4d')+star(0,-6,9,b))+
+ postSVG(avatar(S.p[0][2],0),shift-108,116,62,79)+postSVG(avatar(S.p[1][2],1),shift+55,116,62,79)+
+ (c===1?path('M61 159L220 180L374 159L313 203H113Z',cream)+path('M61 159L220 180L113 203','#ffc377')+path('M220 180L374 159L313 203','#ffaf7f'):'')+
+ (last?'':postSVG(stamp(c>=2||c===1&&q.phase===2?11:8),shift+8,148,49))+'</g>'
+ const found=(q.finds&(1<<c))!==0
+ return `<div class="postcard">${svg('0 0 480 218',art)}${found?'':`<button class="twinkle" data-do="souvenir" aria-label="Investigate a glint" style="${at([[89,30],[10,56],[81,65],[17,21]][c])}">${svg('0 0 40 40',shine(20,20,13))}</button>`}</div>`
+}
+
+const intro=[
+ ['A knock under the bed','At 12:07, Timi pushes a red cap out from under the bed. Then a sack. Then a parcel that sneezes.','A mouse behind the books checks his watch. “Postman Timi! You forgot the address. Did you bring two readers this time?”','Open the secret ledger'],
+ ['An address in pieces','The ledger says “Return to the sky.” The rest of the address is floating in the sink. Someone left the tap running.','Timi folds your electricity bill into a boat. “We needed to pay that,” says Rose. The parcel sneezes again.','Launch the paper boat'],
+ ['The missing minute','The address reads “Pip, littlest star, seventh house above the chimney.” Pip points at the kitchen clock. Both hands have stopped.','A brass beetle crawls out of the case. “I borrowed one minute to finish my tea. Now the morning is stuck.”','Climb inside the clock'],
+ ['A hole in the sky','One tile at a time, you climb to the roof. Six stars blink above a gap just the size of Pip.','Timi pulls a silver thread from his cheek. The stars tug on it like children holding the far end of a skipping rope.','Stitch the sky']
+]
+const endings=[
+ ['Special delivery','The last book slides out. Behind it hangs a tiny blue uniform, two sizes too big for Timi. A photo in the pocket shows him asleep on a pile of letters.','Downstairs, a wave hits the kitchen window. From the inside.','Sail to the kitchen'],
+ ['Meet Pip','The parcel kicks its way out of the paper. A star the size of a pea tumbles onto the deck.','“I fell asleep watching you two make forts,” Pip admits. “I rolled right off the sky.” Timi gently puts his hat on her.','Visit the kitchen clock'],
+ ['Tick. Tock.','One enormous second rolls through the gears. The beetle finishes his tea. A ladder drops from the cuckoo door.','Pip climbs first. Timi tries to follow, but his cheeks are too wide. Out come two biscuits, a button and the missing minute.','Up to the roof'],
+ ['The seventh house','The last knot holds. A tiny window opens in the sky. “That one!” Pip squeals.','Timi empties the rest of his mailbag. A matchbox rocket. A spool of thread. A red balloon. How will you get Pip home?','Choose together']
+]
+const lastLines=[
+ 'The matchbox rattles. Pip counts down from three, gets excited at two and shoots through her window in a shower of sparks.',
+ 'Timi ties the balloon silk to the rocket frame. Your kite catches the first breath of morning. Pip waves until her tiny hand becomes a star.',
+ 'The balloon drifts up slowly. You have time for three goodbyes, two more biscuits and one last hug before Pip climbs through her window.'
+]
+const gearNames=['Night courier','Sea captain','Clocksmith','Dawn pilot']
+const postBtn=(type,label,n=0,style='',off=false)=>`<button class="postbtn ${style}" data-do="${type}" data-n="${n}" ${off?'disabled':''}>${label}</button>`
+const colorName=i=>i?'rose':'sky'
+const who=i=>`<b class="${colorName(i)}">${player(i)}${i===me?' (you)':''}</b>`
+const countBits=n=>n.toString(2).split('1').length-1
+function bookPuzzle(q){
+ const turn=q.step%2,reader=me===turn,show=reader||q.whisper||mode==='local'
+ const code=q.order[q.step],phrase=riddles[code][1]
+ return `<h2>Five books, one address</h2><div class="rule">${who(turn)} reads. ${who(1-turn)} picks a book.</div>
+ <div class="dots">${many(5,j=>`<i class="${j<q.step?'hit':''}"></i>`)}</div>
+ <div class="clue">${show?'“'+phrase+'”':'Your partner has the riddle. Ask them to read it aloud or tap Whisper.'}</div>
+ ${reader&&mode!=='local'?postBtn('whisper',q.whisper?'Clue sent':'Whisper the clue',0,'gold',q.whisper):''}
+ <div class="shelf">${many(8,j=>postBtn('book',stamp(j)+riddles[j][0],j,'spine',mode!=='local'&&reader))}</div>`
+}
+function seaPuzzle(q){
+ const dock=q.reverse?0:5, danger=bubbles[(q.sails+1)%bubbles.length]
+ const spot=n=>{
+ if(n===q.ship)return stamp(9)
+ if(waves.includes(n))return svg('0 0 64 64',ellipse(32,32,28,21,'#173952')+path('M12 30Q17 8 44 20C73 37 25 57 23 34Q22 21 41 30','none','#69cecf',4))
+ if(n===dock)return svg('0 0 64 64',path('M17 56V8','none',cream,5)+path('M20 8L56 18L20 32','#ff7a72')+box(5,51,54,8,2,'#dca457'))
+ if(n===windAt(q))return svg('0 0 64 64',ellipse(32,32,24,24,'#c7ffff99')+ellipse(25,21,6,6,'#fff')+path('M44 44Q41 49 34 49','none','white',3))
+ return letters.includes(n)&&!(q.cargo&(1<<letters.indexOf(n)))?stamp(8):''
+ }
+ return `<h2>Cross the sink</h2><div class="rule">Collect all three scraps, then reach the flag.<br>Skip the pink square. The bubble lands there next.</div>
+ <div class="ocean">${many(36,n=>`<div class="${n===danger?'danger':''} ${n===q.ship?'ship':''}">${spot(n)}</div>`)}</div>
+ <div class="rudder">${['Left','Right','Up','Down'].map((l,n)=>postBtn('row',svg('0 0 40 40',group('rotate('+[270,90,0,180][n]+' 20 20)',path('M20 4L37 29L20 23L3 29Z',cream)))+l,n,'oar '+colorName(n>>1),mode!=='local'&&(n>>1)!==me)).join('')}</div>
+ <div class="rule">${who(0)} steers sideways. ${who(1)} goes up and down.</div>
+ <div class="tally">${countBits(q.cargo)}/3 scraps · ${q.sails} strokes · ${q.splashes} splashes</div>`
+}
+function clockPuzzle(q){
+ const {live}=litPath(q)
+ return `<h2>Bring back the tick</h2><div class="rule">Join the gold spark at the top left to the bell at the bottom right. Tap your tiles to turn them.</div>
+ <div class="clockboard"><div class="inlet">${stamp(0)}</div>${q.tiles.map((m,n)=>{
+ const i=(n+Math.floor(n/4))%2,lit=live.includes(n)
+ const pipes=[[32,0],[64,32],[32,64],[0,32]].map(([x,y],j)=>m&(1<<j)?`M32 32L${x} ${y}`:'').join(' ')
+ return `<button aria-label="${player(i)} gear ${n+1}" class="gear ${colorName(i)}" data-do="turn" data-n="${n}">${svg('0 0 64 64',path(pipes,'none','#271e39',19)+path(pipes,'none',lit?'#ffde6e':'#f6dcc0',11)+ellipse(32,32,10,10,lit?'#ffde6e':'#ffe6c6')+ellipse(32,32,4,4,lit?'#fff9c9':'#724656'))}</button>`
+ }).join('')}<div class="outlet">${stamp(5)}</div></div><div class="rule">${who(0)} turns blue. ${who(1)} turns pink.</div><div class="tally">${live.length} lit · ${q.rotations} turns</div>`
+}
+function skyPuzzle(q){
+ const on=atNode(q),used=usedEdges(q),turn=q.trace.length%2
+ const possible=threads.flatMap((e,j)=>!used.includes(j)&&e.includes(on)?e.filter(n=>n!==on):[])
+ const lines=threads.map(([x,y],j)=>`<line x1="${nodes[x][0]}" y1="${nodes[x][1]}" x2="${nodes[y][0]}" y2="${nodes[y][1]}" stroke="${used.includes(j)?'#ffd769':'#9295cc'}" stroke-width="${used.includes(j)?1.5:.85}" stroke-dasharray="${used.includes(j)?'none':'2 2'}"/>`).join('')
+ return `<h2>Sew a path home</h2><div class="rule">${who(turn)} plays next. Follow a dotted line from the gold star. Use every thread exactly once.</div><div class="skymap">${svg('0 0 100 100',lines)}
+ ${nodes.map(([x,y],j)=>`<button aria-label="Star ${j+1}" class="skyball ${on===j?'here':possible.includes(j)?'near':''}" style="${at([x,y])}" data-do="trace" data-n="${j}">${svg('0 0 50 50',star(25,24,on===j?19:15,on===j?'#ffcf55':possible.includes(j)?cream:'#98a2c6'))}</button>`).join('')}</div>
+ <div class="rule">${possible.length?used.length+' / 11 threads lit':'A dead end! Undo a stitch and try a different path.'}</div>${postBtn('back','Undo a stitch',0,'thin',!q.trace.length)}`
+}
+function dialogue(q){
+ if(q.phase===1)return [bookPuzzle,seaPuzzle,clockPuzzle,skyPuzzle][q.c](q)
+ if(q.phase===3)return `<h2>A secret wish</h2><p>Each of you chooses a ride for Pip. Timi will find a way to use both wishes.</p><div class="votes">${['Matchbox rocket','Silk balloon'].map((v,i)=>postBtn('vote',v,i,q.votes[me]===i?'gold':'')).join('')}</div><div class="rule">${[0,1].map(j=>who(j)+(q.votes[j]===-1?' is choosing':' sealed a wish')).join('<br>')}</div>${mode==='local'?postBtn('switch','Pass to '+player(1-me),0,'thin'):''}`
+ if(q.phase===4){
+ const ending=q.votes[0]+q.votes[1]
+ return `<h2>${['A trail of sparks','Two wishes, one kite','The slow way home'][ending]}</h2><p>${lastLines[ending]}</p><div class="letter">Dear giants,<br>When you go to bed, I deliver the letters people tuck under their pillows. I kept one for myself. It just says “Please let these two come home together.”<br>Love, Timi</div>
+ ${q.finds===15?'<p><b>Inside the envelope</b><br>A cheese stamp, a pearl, a whisker and a silver seed. Turn them over. On the back of each, in tiny pawprints, one word. “You. Are. My. Home.”</p>':''}
+ <div class="tally">${countBits(q.endings)} of 3 endings · ${countBits(q.finds)} of 4 keepsakes</div>
+ ${postBtn('home','Back to the bedroom',0,'gold')}${mode!=='guest'?postBtn('rerun','Take another night shift',0,'thin'):''}`
+ }
+ const won=q.phase===2,line=(won?endings:intro)[q.c],ready=mode!=='local'&&!!(q.ready&(1<<me))
+ return `<h2>${line[0]}</h2><p>${line[1]}</p><p>${line[2]}</p>${won?`<div class="prize">${avatar(q.c+7,me)}${gearNames[q.c]} unlocked</div>`:''}${postBtn('ready',ready?'Waiting for '+player(1-me)+'…':line[3],0,'gold',ready)}`
+}
+function postDraw(){
+ const q=S.post,active=!!q?.active
+ const launch=$('launch'),scene=$('journey')
+ launch.hidden=active;scene.hidden=!active
+ put('launch',stamp(8)+`<div><small>The Midnight Post</small>${!q?'Follow Timi':q.phase===4?'Read Timi&#8217;s letter':'Resume chapter '+(q.c+1)}</div>`)
+ if(!active)return
+ const connectedLabel=connected?'2 / 2':mode==='local'?'Co-op':'Room'
+ const top=`<div class="pnav">${postBtn('home','Bedroom',0,'thin')}${postBtn('logbook',stamp(8)+countBits(q.finds)+'/4',0,'thin')}${postBtn('duo',icon('duo')+connectedLabel,0,'thin')}</div>`
+ const art=`<div class="panorama"><div class="kicker">${practice?'PRACTICE':'THE MIDNIGHT POST'} &nbsp; / &nbsp; ${q.c+1} OF 4</div><h1>${chapters[q.c]}</h1>${postcard(q)}<div class="progress">${chapters.map((name,j)=>`<i class="${j===q.c?'now':q.badges&(1<<j)?'earned':''}">${stamp([3,9,10,11][j])}</i>`).join('')}</div></div>`
+ const body=`<div class="storytext">${dialogue(q)}</div>`
+ const foot=`<div class="tools">${postBtn('switch',avatar(S.p[me][2],me)+(mode==='local'?'Switch':player(me)),0,'thin')}${postBtn('dress',icon('shirt')+'Outfits',0,'thin')}${postBtn('hint',icon('book')+'Hint',0,'thin')}${postBtn('sound',icon(sound?'sound':'mute'),0,'thin')}</div>`
+ const key=[q.c,q.phase,q.run].join('-')
+ if(scene.dataset.page!==key){scene.dataset.page=key;scene.scrollTop=0}
+ put('journey',`<div class="postwrap c${q.c} ${q.phase===1?'puzzling':''}">${top}<div class="spread">${art}${body}</div>${foot}</div>`)
+}
+function notebook(q,which){
+ const hints=['Take turns reading the riddle and picking the matching book. Whisper sends the clue to the other screen. If you miss, you can try again.','The bubble moves once per stroke. Its next square is pink. Crossing a whirlpool is impossible. A bubble sends you to the start, but you keep every scrap.','Start with the tile by the candle. Turn its opening to the left. Follow the gold line, turning the next tile until its opening faces the previous one. You can leave some tiles unlit.','Save the outer edges for last if you get stuck. The path must end on the opposite lower corner. You can visit a star several times, but each line only once.']
+ if(which==='hint')return ['Timi&#8217;s field notes',`<p>${q.phase===1?hints[q.c]:q.phase===3?'Choose independently. Different wishes can create a third ending.':'Look for a flicker of light in the picture. Tap it before leaving this chapter.'}</p><small>${mode==='local'?'On one device, Switch lets you take the other role. Both sets of controls work.':'Your partner sees the same adventure. Both players need to be ready to move on.'}</small>`+action('close','Got it','',true)]
+ return ['The postbag',`<div id="legend">${chapters.map((v,j)=>`<div>${q.badges&(1<<j)?'✓':'○'} ${v}<small>${q.finds&(1<<j)?['Cheese stamp','Bubble pearl','Brass whisker','Silver seed'][j]:'Hidden keepsake'}</small></div>`).join('')}</div><p>${countBits(q.endings)} of 3 endings found</p>`+action('close','Continue','',true)]
+}
+function postClick(type,n){
+ if(type==='depart'){closePanel();dispatch({type});return true}
+ const q=S.post
+ if(!q?.active)return false
+ if(type==='hint'||type==='logbook'){panel(type);return true}
+ if(!['home','ready','souvenir','book','whisper','row','turn','trace','back','vote','rerun'].includes(type))return false
+ if(type==='rerun'&&!confirm('Start another delivery? Your outfits and endings stay unlocked.'))return true
+ if(mode!=='local'){
+ if(type==='turn'&&(n+Math.floor(n/4))%2!==me)return toast('That gear belongs to '+player(1-me)+'.')||true
+ if(type==='trace'&&q.trace.length%2!==me)return toast('Next turn for '+player(1-me)+'.')||true
+ }
+ 
+ if(type==='turn')play([277,415])
+ if(type==='trace')play([392+n*53,523+n*53])
+ dispatch({type,n,ch:q.c,phase:q.phase,run:q.run,step:q.c===3?q.trace.length:q.step})
+ return true
+}
+
 const $=id=>document.getElementById(id),put=(id,html)=>{if($(id)._value!==html){$(id)._value=html;$(id).innerHTML=html}}
 const read=(key,d)=>{try{return JSON.parse(localStorage[key])??d}catch{return d}},save=(key,d)=>{try{localStorage[key]=JSON.stringify(d)}catch{}}
-let S=read('timi-v1',start()),me=0,mode='local',sound=read('timi-music',true),screen='',notice,audio,route=0,timer=0
+const practice=/(?:^|[?&])practice=1(?:&|$)/.test(location.search||'')
+let S=practice?start():read('timi-v1',start()),me=0,mode='local',sound=read('timi-music',true),screen='',notice,audio,route=0,timer=0
 let code='',peer=null,link=null,connected=false,waiting=false,statusText='',generation=0,guestKey='',lastCode=''
 const player=i=>i?'Rose':'Sky'
 const goals=['Feed Timi 3 seeds','Finish both forts','Catch the fallen stars','Light both moons','A sky of your own']
@@ -257,6 +615,7 @@ function positionTimi(){
  t.style.left=x+'%';t.style.top=S.ride===-1?y+'%':'calc('+y+'% - '+t.offsetHeight*.24+'px)'
 }
 function draw(){
+ postDraw()
  let n=S.stage,available=S.items.length-S.fed
  let count=[Math.min(3,S.fed)+'/3',(S.fort[0]+S.fort[1])+'/6',S.stars.length+'/5',S.p.filter(inPlace).length+'/2','✓'][n]
  put('quest',icon(['seed','fort','star','star','heart'][n])+`<div><small>${['The midnight snack','Pillow architects','Starlight scramble','A little teamwork','Adventure complete'][n]}</small><strong>${goals[n]}</strong></div><em>${count}</em>`)
@@ -276,7 +635,7 @@ function draw(){
 }
 function after(prev,pet){
  draw()
- if(S.action)toast(S.action)
+ if(S.action)toast(S.action);else if(S.post?.active)$('toast').style.display='none'
  if(S.pet>pet){sparkle($('timi').style.left,$('timi').style.top);play([659,784,1047])}
  if(prev!==S.stage){
    play([523,659,784,1047]);if(S.stage===4){closePanel();panel('journal')}
@@ -287,17 +646,17 @@ function after(prev,pet){
 function dispatch(a,i=me){
  if(mode==='guest'){if(connected)link.send({a});else toast('Waiting for the host.');return}
  let prev=S.stage,pet=S.pet
- if(!act(S,i,a))return
- save('timi-v1',S);if(connected)link.send({state:S})
+ if(!act(S,i,a,mode==='local'))return
+ if(!practice)save('timi-v1',S);if(connected)link.send({state:S})
  after(prev,pet)
 }
 const action=(a,title,n='',primary=false,disabled=false)=>`<button class="action ${primary?'primary':''}" data-do="${a}" data-n="${n}" ${disabled?'disabled':''}>${title}</button>`
 function closePanel(){screen='';$('overlay').hidden=true}
 function panel(which){
  screen=which;let title='',b='',n=S.stage
- if(which==='dress'){
+ if(which==='hint'||which==='logbook'){[title,b]=notebook(S.post,which)}else if(which==='dress'){
  title=player(me)+'&#8217;s wardrobe'
- b=`<div class="tiles">${outfits.map((v,j)=>j===6&&!(S.story||n===4)?'':`<button class="tile ${S.p[me][2]===j?'selected':''}" data-do="wear" data-n="${j}">${avatar(j,me)}${v}</button>`).join('')}</div>`+(!(S.story||n===4)?'<small>Light both moons to unlock Star keeper.</small>':'')+(mode==='local'?action('swap','Dress '+player(1-me)):'')
+ b=`<div class="tiles">${outfits.map((v,j)=>!hasLook(S,j)?'':`<button class="tile ${S.p[me][2]===j?'selected':''}" data-do="wear" data-n="${j}">${avatar(j,me)}${v}</button>`).join('')}</div>`+(!(S.story||n===4)?'<small>Light both moons to unlock Star keeper.</small>':'')+(mode==='local'?action('swap','Dress '+player(1-me)):'')
  }else if(which==='petmenu'){
  title='Timi';let amt=S.items.length-S.fed
  b=`<div class="badge">${icon('paw')}</div><small>${amt} seeds in your pouch · ${S.fed>=3?'Best friends':S.fed+' of 3 treats'}</small>`+
@@ -307,11 +666,11 @@ function panel(which){
  }else if(which==='buildmenu'){
  title='The two forts';b='<small>Build together or pull a piece loose. You can always put it back.</small>'+many(2,j=>`<div class="row"><div style="width:38%">${fort(j,S.fort[j])}${player(j)} · ${S.fort[j]}/3</div><div style="flex:1">${action('build',['Lay the base','Add walls','Raise the roof','Complete'][S.fort[j]],j,true,S.fort[j]===3)}${action('prank','Take a piece',j,false,S.fort[j]===0)}</div></div>`)
  }else if(which==='duo'){
- title=connected?'Together on the rug':'Two-player room'
+ title=connected?'Together on the trail':'Two-player room'
  b=roomContent()
  }else{
- title=n===4?'A sky of your own':'The secret bedroom'
- b=n===4?`<div class="badge">${avatar(6,me)}</div><p>Timi puts one last star in your pocket. Now you know where he goes at midnight.</p><small>Star keeper unlocked for both players.</small>`+action('dress','Try it on','',true)+(mode!=='guest'?action('replay','Play another night'):''):`<p>You shrank to the size of a button. Timi is enormous, hungry and very much awake.</p><div id="legend">${goals.slice(0,4).map((g,j)=>`<div style="opacity:${n<j?.68:1}">${j<n?'✓':j===n?'★':'○'} &nbsp;${g}</div>`).join('')}</div><p>${tips[n]}</p><small>Tap the rug to walk. ${mode==='local'?'Switch takes turns on one phone. Co-op connects two phones.':'You play '+player(me)+'.'}</small>`+action('close','Back to the rug','',true)
+ title=n===4?'The bedroom is alight':'The secret bedroom'
+ b=n===4?`<div class="badge">${avatar(6,me)}</div><p>A letter drops out of Timi&#8217;s cap. Where does he go when you fall asleep?</p><small>Star keeper unlocked for both players.</small>`+action('depart','Follow Timi','',true)+action('dress','Try it on')+(mode!=='guest'?action('replay','Play another night'):''):`<p>You shrank to the size of a button. Timi is enormous, hungry and very much awake.</p><div id="legend">${goals.slice(0,4).map((g,j)=>`<div style="opacity:${n<j?.68:1}">${j<n?'✓':j===n?'★':'○'} &nbsp;${g}</div>`).join('')}</div><p>${tips[n]}</p><small>Tap the rug to walk. ${mode==='local'?'Switch takes turns on one phone. Co-op connects two phones.':'You play '+player(me)+'.'}</small>`+action('close','Back to the rug','',true)
  }
  document.querySelector('article').innerHTML=`<button aria-label="Close" class="close" data-do="close">×</button><h2 id="heading">${title}</h2>${b}`
  $('overlay').hidden=false
@@ -324,6 +683,7 @@ document.addEventListener('click',e=>{
  if(type==='sound'){sound=!sound;save('timi-music',sound);draw();play();return}
  play(type==='prank'?[392,261]:[523,659])
  if(type==='close')return closePanel()
+ if(postClick(type,k))return
  if(type==='switch'||type==='swap'){
   if(mode!=='local')return panel('dress')
   me=1-me;draw();if(type==='swap')panel('dress');else toast('Playing as '+player(me));return
@@ -509,7 +869,7 @@ async function share(){
 function leave(msg=''){
  const old=mode;generation++;relay?.end();relay=null;clearTimeout(timer);waiting=connected=false;mode='local';guestKey='';statusText=msg
  const prev=peer;peer=null;link=null;prev?.destroy()
- if(old==='guest')S=read('timi-v1',start())
+ if(old==='guest')S=practice?start():read('timi-v1',start())
  me=0;draw();if(screen==='duo')panel('duo')
 }
 function join(){
@@ -524,7 +884,7 @@ async function loadPeer(){
 function valid(s){
  const range=(x,a,b)=>Number.isInteger(x)&&x>=a&&x<=b
  const list=(l,k)=>Array.isArray(l)&&l.length<=k&&l.every(v=>range(v,0,k-1))
- return s&&Array.isArray(s.p)&&s.p.length===2&&s.p.every(p=>Array.isArray(p)&&p.length===3&&range(p[0],0,100)&&range(p[1],0,100)&&range(p[2],0,6))&&Array.isArray(s.fort)&&s.fort.length===2&&s.fort.every(f=>range(f,0,3))&&list(s.items,6)&&list(s.stars,5)&&range(s.fed,0,6)&&range(s.ride,-1,1)&&range(s.stage,0,4)&&typeof s.action==='string'&&s.action.length<150&&(!s.zoom||Array.isArray(s.zoom)&&range(s.zoom[0],0,1)&&Number.isFinite(s.zoom[1]))
+ return s&&postValid(s.post)&&Array.isArray(s.p)&&s.p.length===2&&s.p.every(p=>Array.isArray(p)&&p.length===3&&range(p[0],0,100)&&range(p[1],0,100)&&range(p[2],0,10))&&Array.isArray(s.fort)&&s.fort.length===2&&s.fort.every(f=>range(f,0,3))&&list(s.items,6)&&list(s.stars,5)&&range(s.fed,0,6)&&range(s.ride,-1,1)&&range(s.stage,0,4)&&typeof s.action==='string'&&s.action.length<150&&(!s.zoom||Array.isArray(s.zoom)&&range(s.zoom[0],0,1)&&Number.isFinite(s.zoom[1]))
 }
 function connectedUI(){
  clearTimeout(timer);waiting=false;connected=true;statusText='You are '+player(me)+'. Your partner is '+player(1-me)+'.'
@@ -597,7 +957,7 @@ document.addEventListener('visibilitychange',()=>{
 $('timi').innerHTML=hamster()
 resize();setInterval(tick,550)
 if([8,10].includes(invite.length)){statusText='You found an invitation. Join as Rose?';panel('duo')}
-else if(S.stage===0&&!S.items.length)toast(tips[0])
+else if(!S.post)toast('A tiny envelope just arrived. Tap Follow Timi.')
 
 
 
